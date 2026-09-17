@@ -1,0 +1,19 @@
+{
+  "name": "KMP Web Dev",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "fwcd.kotlin",
+        "vscjava.vscode-java-pack",
+        "formulahendry.code-runner"
+      ]
+    }
+  },
+  "forwardPorts": [8080]
+}
