@@ -1,11 +1,7 @@
 package com.furkanusul.railmap
 
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.window.ComposeViewport
+import com.furkanusul.railmap.service.MapboxBridge
 
-@OptIn(ExperimentalComposeUiApi::class)
 fun main() {
-    ComposeViewport {
-        App()
-    }
+    MapboxBridge.initMap()
 }

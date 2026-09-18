@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    kotlin("plugin.serialization") version "2.4.20"
 }
 
 kotlin {
@@ -29,6 +30,13 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            // Datetime, Serialization & Ktor
+            api("org.jetbrains.kotlinx:kotlinx-datetime:0.6.2")
+            api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
+            api("io.ktor:ktor-client-core:3.1.1")
+            api("io.ktor:ktor-client-content-negotiation:3.1.1")
+            api("io.ktor:ktor-serialization-kotlinx-json:3.1.1")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
