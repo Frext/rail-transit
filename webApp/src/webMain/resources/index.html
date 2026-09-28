@@ -48,18 +48,32 @@
         let mapInstance = null;
         let stationMarkers = [];
 
-        window.initMapboxMap = function(token, containerId, centerLat, centerLon, zoom) {
-            if (mapInstance) return;
+        window.initMapboxMap = function(token, containerId, zoom) {
+            if (mapInstance)
+                return;
+
             const validToken = (typeof token === 'string' && token.length > 20) ? token : window.MAPBOX_TOKEN;
+
             mapboxgl.accessToken = validToken;
+
+            const istanbulBounds = [
+                [28.45, 40.80],
+                [29.45, 41.35]
+            ];
+
             mapInstance = new mapboxgl.Map({
                 container: containerId || 'map',
-                style: 'mapbox://styles/mapbox/dark-v11', // Transit-friendly dark theme
-                center: [centerLon || 28.9784, centerLat || 41.0082], // Istanbul center
-                zoom: zoom || 11.5
+                style: 'mapbox://styles/mapbox/dark-v11',
+                center: [28.9784, 41.0082], // Istanbul center
+                zoom: zoom ?? 11,
+                maxBounds: istanbulBounds,
+                minZoom: 10.5,
             });
 
-            mapInstance.addControl(new mapboxgl.NavigationControl(), 'top-right');
+            mapInstance.addControl(
+                new mapboxgl.NavigationControl(),
+                'bottom-right'
+            );
 
             mapInstance.on('load', function() {
                 console.log('Istanbulray Mapbox instance loaded successfully.');

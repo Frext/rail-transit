@@ -8,7 +8,7 @@ actual object MapboxBridge {
         try {
             val w = window.asDynamic()
             if (w.initMapboxMap != null) {
-                w.initMapboxMap(token, "map", 41.0082, 28.9784, 11.5)
+                w.initMapboxMap(token, "map", 11)
             }
         } catch (e: Exception) {
             println("Mapbox init failed: ${e.message}")
