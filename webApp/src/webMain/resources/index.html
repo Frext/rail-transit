@@ -68,6 +68,18 @@
                 zoom: zoom ?? 11,
                 maxBounds: istanbulBounds,
                 minZoom: 10.5,
+
+                // Keep the map completely flat
+                pitch: 0,
+                minPitch: 0,
+                maxPitch: 0,
+
+                // Keep right-click rotation, but prevent it from tilting
+                dragRotate: true,
+                pitchWithRotate: false,
+
+                // Prevent two-finger touch gestures from tilting
+                touchPitch: false
             });
 
             mapInstance.addControl(
