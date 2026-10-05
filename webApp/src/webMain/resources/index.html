@@ -34,6 +34,18 @@
         .station-marker:hover {
             transform: scale(1.4);
         }
+        #istanbul-clock {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 10;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.75);
+            font-family: system-ui, sans-serif;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
@@ -128,6 +140,27 @@
 
             stationMarkers.push(marker);
         };
+    </script>
+
+    <div id="istanbul-clock" aria-live="polite" title="Istanbul Date & Time"></div>
+
+    <script>
+        function updateIstanbulClock() {
+            const clockElement = document.getElementById('istanbul-clock');
+
+            if (!clockElement) {
+                return;
+            }
+
+            clockElement.textContent = new Intl.DateTimeFormat(undefined, {
+                timeZone: 'Europe/Istanbul',
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            }).format(new Date());
+        }
+
+        updateIstanbulClock();
+        setInterval(updateIstanbulClock, 40000);
     </script>
 
     <!-- Application Script -->
