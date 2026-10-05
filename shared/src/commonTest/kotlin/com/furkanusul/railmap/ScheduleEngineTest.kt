@@ -7,7 +7,6 @@ import com.furkanusul.railmap.domain.model.ServiceState
 import kotlinx.datetime.DayOfWeek
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertTrue
 
 class ScheduleEngineTest {
 

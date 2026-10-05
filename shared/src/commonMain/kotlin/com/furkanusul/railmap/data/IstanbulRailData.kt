@@ -634,5 +634,5 @@ object IstanbulRailData {
 
     val allStations = stationById.values.toList()
 
-    val allLines = metroLines + tramLines + funicularLines + cableCarLines + suburbanLines + metrobusLines
+    val lines = metroLines + tramLines + funicularLines + cableCarLines + suburbanLines + metrobusLines
 }
