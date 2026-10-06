@@ -16,7 +16,7 @@ class IstanbulRailDataTest {
     @Test
     fun lineStationReferencesAreInAllStations() {
         val stationSet = IstanbulRailData.allStations.toSet()
-        IstanbulRailData.lines.forEach { line ->
+        IstanbulRailData.allLines.forEach { line ->
             line.stations.forEach { station ->
                 assertTrue(station in stationSet, "${line.code} references station not present in allStations: ${station.name}")
             }
@@ -25,7 +25,7 @@ class IstanbulRailDataTest {
 
     @Test
     fun stationLineCodesExistInLineDefinitions() {
-        val lineCodes = IstanbulRailData.lines.map { it.code }.toSet()
+        val lineCodes = IstanbulRailData.allLines.map { it.code }.toSet()
         IstanbulRailData.allStations.forEach { station ->
             station.lines.forEach { code ->
                 assertTrue(code in lineCodes, "${station.name} references undefined line code: $code")
@@ -47,13 +47,13 @@ class IstanbulRailDataTest {
             "M1A", "M1B", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11",
             "T1", "T3", "T4", "T5", "T6", "F1", "F4", "TF1", "TF2", "B1", "B2", "METROBUS"
         )
-        val actual = IstanbulRailData.lines.map { it.code }.toSet()
+        val actual = IstanbulRailData.allLines.map { it.code }.toSet()
         assertTrue(required.all { it in actual }, "Missing required lines: ${required - actual}")
     }
 
     @Test
     fun keyLineSequencesAreExpandedAndCurrent() {
-        fun line(code: String) = IstanbulRailData.lines.first { it.code == code }
+        fun line(code: String) = IstanbulRailData.allLines.first { it.code == code }
 
         val m5 = line("M5")
         assertEquals("Üsküdar", m5.stations.first().name)
@@ -100,7 +100,7 @@ class IstanbulRailDataTest {
 
     @Test
     fun compatibilityAliasesRemainAvailable() {
-        assertEquals(IstanbulRailData.lines.size, IstanbulRailData.lines.size)
-        assertEquals(IstanbulRailData.lines.map { it.code }, IstanbulRailData.lines.map { it.code })
+        assertEquals(IstanbulRailData.allLines.size, IstanbulRailData.allLines.size)
+        assertEquals(IstanbulRailData.allLines.map { it.code }, IstanbulRailData.allLines.map { it.code })
     }
 }

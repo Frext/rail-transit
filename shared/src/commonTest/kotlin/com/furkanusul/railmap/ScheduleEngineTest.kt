@@ -12,7 +12,7 @@ class ScheduleEngineTest {
 
     @Test
     fun testMetrobusIs24HoursEveryday() {
-        val metrobus = IstanbulRailData.lines.first { it.code == "METROBUS" }
+        val metrobus = IstanbulRailData.allLines.first { it.code == "METROBUS" }
         
         val daytime = ScheduleEngine.evaluateStatus(metrobus, IstanbulTime(DayOfWeek.TUESDAY, 14, 30))
         assertEquals(ServiceState.METROBUS_24H, daytime.state)
@@ -23,7 +23,7 @@ class ScheduleEngineTest {
 
     @Test
     fun testNightMetroOnWeekendNight() {
-        val m2 = IstanbulRailData.lines.first { it.code == "M2" }
+        val m2 = IstanbulRailData.allLines.first { it.code == "M2" }
         
         // Saturday 03:00 AM -> Night Metro active
         val nightStatus = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.SATURDAY, 3, 0))
@@ -33,7 +33,7 @@ class ScheduleEngineTest {
 
     @Test
     fun testTeleferikHours() {
-        val tf1 = IstanbulRailData.lines.first { it.code == "TF1" }
+        val tf1 = IstanbulRailData.allLines.first { it.code == "TF1" }
         
         val openStatus = ScheduleEngine.evaluateStatus(tf1, IstanbulTime(DayOfWeek.MONDAY, 12, 0))
         assertEquals(ServiceState.ACTIVE, openStatus.state)

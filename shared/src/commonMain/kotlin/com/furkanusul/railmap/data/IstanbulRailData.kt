@@ -600,7 +600,7 @@ object IstanbulRailData {
         RailLine("M7", "Yıldız - Mahmutbey", TransportType.METRO, "#FF7F00", listOf(YILDIZ, FULYA, SISLI_MECIDIYEKOY, CAGLAYAN, KAGITHANE, NURTEPE, ALIBEYKOY, CIRCIR_MAHALLESI, VEYSEL_KARANI_AKSEMSETTIN, YESILPINAR, KAZIM_KARABEKIR, YENIMAHALLE_M7, KARADENIZ_MAHALLESI, TEKSTILKENT_GIYIMKENT, ORUC_REIS, GOZTEPE_MAHALLESI, MAHMUTBEY), hasNightService = true),
         RailLine("M8", "Bostancı - Parseller", TransportType.METRO, "#00A19A", listOf(BOSTANCI, EMIN_ALI_PASA, AYSEKADIN, KOZYATAGI, KUCUKBAKKALKOY, ICERENKOY, KAYISDAGI, MEVLANA, IMES, MODOKO_KEYAP, DUDULLU, HUZUR, PARSELLER)),
         RailLine("M9", "Ataköy - Olimpiyat", TransportType.METRO, "#F4A900", listOf(ATAKOY, YENIBOSNA, COBANCESME, S_29_EKIM_CUMHURIYET, DOGU_SANAYI, MIMAR_SINAN, S_15_TEMMUZ, HALKALI_CADDESI, ATATURK_MAHALLESI, BAHARIYE, MASKO, IKITELLI_SANAYI, ZIYA_GOKALP_MAHALLESI, OLIMPIYAT)),
-        RailLine("M11", "Gayrettepe - İstanbul Havalimanı - Arnavutköy", TransportType.METRO, "#9B2335", listOf(GAYRETTEPE, KAGITHANE, HASDAL, KEMERBURGAZ, GOKTURK, IHSANIYE, ISTANBUL_HAVALIMANI, KARGO_TERMINALI, TASOLUK, ARNAVUTKOY), description = "M11 adı ve işletme dizisi için Metro İstanbul/TCDD tarafından kullanılan güncel işletme adları esas alındı."),
+        RailLine("M11", "(U1-U2) Gayrettepe - İstanbul Havalimanı - Arnavutköy", TransportType.METRO, "#9B2335", listOf(GAYRETTEPE, KAGITHANE, HASDAL, KEMERBURGAZ, GOKTURK, IHSANIYE, ISTANBUL_HAVALIMANI, KARGO_TERMINALI, TASOLUK, ARNAVUTKOY)),
     )
 
     val tramLines = listOf(
@@ -608,7 +608,7 @@ object IstanbulRailData {
         RailLine("T3", "Kadıköy - Moda", TransportType.TRAM, "#D81B60", listOf(KADIKOY_IDO, ISKELE_CAMII, CARSI, ALTIYOL, BAHARIYE, KILISE, MODA_ILKOKULU, MODA_CADDESI, MUHURDAR, DAMGA_SOKAK)),
         RailLine("T4", "Topkapı - Mescid-i Selam", TransportType.TRAM, "#7E57C2", listOf(TOPKAPI, VATAN, FETIHKAPI, TOPCULAR, RAMI, ULUYOL_BEREC, SAGMALCILAR, BOSNA_CUKURCESME, ALI_FUAT_BASGIL, TASKOPRU, KARADENIZ, YENIMAHALLE, DEMIRKAPI, SEHITLIK, EDIRNEKAPI, VATAN_CADDESI, FENERTEPE, SULTANCIFTLIGI, CEBECI, MESCID_I_SELAM)),
         RailLine("T5", "Eminönü - Alibeyköy Cep Otogarı", TransportType.TRAM, "#009688", listOf(EMINONU, KUCUKPAZAR, CIBALI, FENER, BALAT, AYVANSARAY, FESHANE, EYUPSULTAN_TELEFERIK, SILAHTARAGA_MAHALLESI, UNIVERSITE, ALIBEYKOY_MERKEZ, CIRCIR, VEYSEL_KARANI, ALIBEYKOY_CEP_OTOGARI)),
-        RailLine("T6", "Sirkeci - Kazlıçeşme", TransportType.TRAM, "#C0392B", listOf(SIRKECI, CANKURTARAN, KUMKAPI, YENIKAPI, KOCAMUSTAFAPASA, YEDIKULE, KAZLICESME)),
+        RailLine("T6", "(U3) Sirkeci - Kazlıçeşme", TransportType.TRAM, "#C0392B", listOf(SIRKECI, CANKURTARAN, KUMKAPI, YENIKAPI, KOCAMUSTAFAPASA, YEDIKULE, KAZLICESME)),
     )
 
     val funicularLines = listOf(
@@ -634,5 +634,5 @@ object IstanbulRailData {
 
     val allStations = stationById.values.toList()
 
-    val lines = metroLines + tramLines + funicularLines + cableCarLines + suburbanLines + metrobusLines
+    val allLines = metroLines + tramLines + funicularLines + cableCarLines + suburbanLines + metrobusLines
 }

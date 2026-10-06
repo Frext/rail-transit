@@ -22,17 +22,24 @@
             font-family: system-ui, -apple-system, sans-serif;
         }
         .station-marker {
-            width: 14px;
-            height: 14px;
+            width: 10px;
+            height: 10px;
             background-color: #ffffff;
-            border: 3px solid #009640;
+            border: 2px solid #ffffff;
             border-radius: 50%;
             cursor: pointer;
-            box-shadow: 0 0 6px rgba(0,0,0,0.4);
+            box-shadow: 0 0 4px rgba(0,0,0,0.8);
             transition: transform 0.2s;
         }
+        .station-marker.interchange {
+            width: 13px;
+            height: 13px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 6px rgba(255,255,255,0.4), 0 0 6px rgba(0,0,0,0.9);
+        }
         .station-marker:hover {
-            transform: scale(1.4);
+            transform: scale(1.6);
+            z-index: 999;
         }
         #istanbul-clock {
             position: fixed;
@@ -98,10 +105,6 @@
                 new mapboxgl.NavigationControl(),
                 'bottom-right'
             );
-
-            mapInstance.on('load', function() {
-                console.log('Istanbulray Mapbox instance loaded successfully.');
-            });
         };
 
         // Auto-initialize Mapbox on load
@@ -124,10 +127,18 @@
         };
 
         window.addStationMarkerToMap = function(name, lat, lon, lines, colorHex) {
-            if (!mapInstance) return;
+            if (!mapInstance) {
+                return;
+            }
+
+            drawStationMarker(name, lat, lon, lines, colorHex);
+        };
+
+        function drawStationMarker(name, lat, lon, lines, colorHex) {
             const el = document.createElement('div');
             el.className = 'station-marker';
-            if (colorHex) el.style.borderColor = colorHex;
+            el.style.backgroundColor = colorHex;
+            el.style.borderColor = colorHex === "#000000" ? "#ff0000" : "#ffffff";
 
             const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(
                 `<strong>${name}</strong><br/><small>Hatlar: ${lines}</small>`
@@ -138,8 +149,8 @@
                 .setPopup(popup)
                 .addTo(mapInstance);
 
-            stationMarkers.push(marker);
-        };
+            stationMarkers.push(marker)
+        }
     </script>
 
     <div id="istanbul-clock" aria-live="polite" title="Istanbul Date & Time"></div>
@@ -147,10 +158,6 @@
     <script>
         function updateIstanbulClock() {
             const clockElement = document.getElementById('istanbul-clock');
-
-            if (!clockElement) {
-                return;
-            }
 
             clockElement.textContent = new Intl.DateTimeFormat(undefined, {
                 timeZone: 'Europe/Istanbul',

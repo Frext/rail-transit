@@ -15,14 +15,14 @@ actual object GeolocationService {
                         onSuccess(UserLocation(lat, lon))
                     },
                     { err: dynamic ->
-                        onError(err.message?.toString() ?: "Konum alınamadı")
+                        onError(err.message?.toString() ?: "Unable to retrieve geolocation")
                     }
                 )
             } else {
-                onError("Tarayıcı konum servisini desteklemiyor")
+                onError("The browser is not supported")
             }
         } catch (e: Exception) {
-            onError("Konum hatası: ${e.message}")
+            onError("Geolocation error: ${e.message}")
         }
     }
 }
