@@ -11,5 +11,4 @@ data class Station(
     val lines: List<String>,
     val isTransferHub: Boolean = false,
     val isAccessible: Boolean = true,
-    val district: String = "İstanbul"
 )
