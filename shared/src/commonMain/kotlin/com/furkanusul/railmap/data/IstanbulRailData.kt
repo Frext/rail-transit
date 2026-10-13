@@ -186,7 +186,7 @@ object IstanbulRailData {
         Station("ST_KUCUKCEKMECE", "Küçükçekmece", 40.989842, 28.77237, listOf("METROBUS", "B1"), isTransferHub = true),
         Station("ST_KUCUKPAZAR", "Küçükpazar", 41.020908, 28.963307, listOf("T5"), isTransferHub = false),
         Station("ST_KUCUKYALI", "Küçükyalı", 40.946257, 29.106822, listOf("B1"), isTransferHub = true),
-        Station("ST_KUCUKYALI_M4", "Küçükyalı", 40.949050, 29.121854, listOf("M4"), isTransferHub = true),
+        Station("ST_KUCUKYALI_M4", "Küçükyalı", 40.949050, 29.121854, listOf("M4"), isTransferHub = false),
         Station("ST_KUMKAPI", "Kumkapı", 41.002871, 28.964202, listOf("T6"), isTransferHub = false),  // unverified: not in İBB file
         Station("ST_KURTKOY", "Kurtköy", 40.910134, 29.296283, listOf("M4"), isTransferHub = false),
         Station("ST_LALELI_ISTANBUL_UNIVERSITESI", "Laleli - İstanbul Üniversitesi", 41.009585, 28.959790, listOf("T1"), isTransferHub = false),
