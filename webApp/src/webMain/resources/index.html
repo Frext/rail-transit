@@ -126,30 +126,101 @@
             }
         };
 
-        window.addStationMarkerToMap = function(name, lat, lon, lines, colorHex) {
-            if (!mapInstance) {
+        // Variable to store data if Kotlin sends it before the map finishes loading over the web network
+        let pendingGeoJsonData = null;
+
+        window.addStationsLayerToMap = function(geoJsonString) {
+            if (!mapInstance) return;
+
+            const geoJsonData = JSON.parse(geoJsonString);
+
+            // FIX: Check if Mapbox is fully loaded. If it isn't ready yet, save the data and wait!
+            if (!mapInstance.isStyleLoaded()) {
+                pendingGeoJsonData = geoJsonData;
+
+                // Listen for the official Mapbox load event, then instantly execute
+                mapInstance.once('load', () => {
+                    if (pendingGeoJsonData) {
+                        renderStationsToMap(pendingGeoJsonData);
+                        pendingGeoJsonData = null; // Clear queue buffer
+                    }
+                });
                 return;
             }
 
-            drawStationMarker(name, lat, lon, lines, colorHex);
+            // If the map is already completely loaded, render immediately
+            renderStationsToMap(geoJsonData);
         };
 
-        function drawStationMarker(name, lat, lon, lines, colorHex) {
-            const el = document.createElement('div');
-            el.className = 'station-marker';
-            el.style.backgroundColor = colorHex;
-            el.style.borderColor = colorHex === "#000000" ? "#ff0000" : "#ffffff";
+        // Extracted core function containing your clean canvas layer parameters
+        function renderStationsToMap(geoJsonData) {
+            // 1. Inject the parsed vector source dataset
+            mapInstance.addSource('istanbul-rail-source', {
+                type: 'geojson',
+                data: geoJsonData
+            });
 
-            const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(
-                `<strong>${name}</strong><br/><small>Hatlar: ${lines}</small>`
-            );
+            // 2. Add the circle layer with data-driven transit styles
+            mapInstance.addLayer({
+                id: 'rail-stations-layer',
+                type: 'circle',
+                source: 'istanbul-rail-source',
+                paint: {
+                    'circle-color': [
+                        'case',
+                        ['get', 'isTransferHub'], '#ffffff',
+                        [
+                            'match', ['get', 'primaryLine'],
+                            'M1', '#E63946', 'M2', '#457B9D', 'M3', '#2A9D8F',
+                            'M4', '#F4A261', 'M5', '#8338EC', 'M6', '#3A86FF',
+                            'M7', '#FF006E', 'M8', '#FB5607', 'M9', '#06D6A0',
+                            'M11', '#118AB2', 'T1', '#073B4C', 'T2', '#EF476F',
+                            'T3', '#FFD166', 'T4', '#588157', 'T5', '#3D5A80',
+                            'T6', '#9B5DE5', 'F1', '#F15BB5', 'F2', '#00BBF9',
+                            'F3', '#00F5D4', 'F4', '#DDA15E', 'TF1', '#BC6C25',
+                            'TF2', '#606C38', 'B1', '#283618', 'B2', '#7209B7',
+                            'METROBUS', '#C1121F',
+                            '#000000'
+                        ]
+                    ],
+                    'circle-radius': [
+                        'interpolate',
+                        ['linear'],
+                        ['zoom'],
+                        11, 5,
+                        14, 10
+                    ],
+                    'circle-stroke-width': 1,
+                    'circle-stroke-color': [
+                        'case',
+                        ['get', 'isTransferHub'], '#ffffff',
+                        ['get', 'circle-color']
+                    ]
+                }
+            });
 
-            const marker = new mapboxgl.Marker(el)
-                .setLngLat([lon, lat])
-                .setPopup(popup)
-                .addTo(mapInstance);
+            // 3. Setup click listeners for information popup windows
+            mapInstance.on('click', 'rail-stations-layer', (e) => {
+                const coordinates = e.features[0].geometry.coordinates.slice();
+                const props = e.features[0].properties;
 
-            stationMarkers.push(marker)
+                while (Math.abs(e.lngLat.lng - coordinates[0]) > 180) {
+                    coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
+                }
+
+                new mapboxgl.Popup({ offset: 10 })
+                    .setLngLat(coordinates)
+                    .setHTML(`<strong>${props.name}</strong><br/><small>Hatlar: ${props.lines}</small>`)
+                    .addTo(mapInstance);
+            });
+
+            // Cursor effects for interface polish
+            mapInstance.on('mouseenter', 'rail-stations-layer', () => {
+                mapInstance.getCanvas().style.cursor = 'pointer';
+            });
+            mapInstance.on('mouseleave', 'rail-stations-layer', () => {
+                mapInstance.getCanvas().style.cursor = '';
+            });
         }
     </script>
 
