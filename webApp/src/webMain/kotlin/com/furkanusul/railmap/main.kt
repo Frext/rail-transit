@@ -5,5 +5,10 @@ import com.furkanusul.railmap.service.MapboxBridge
 
 fun main() {
     MapboxBridge.initMap()
-    MapboxBridge.populateStations(IstanbulRailData.allStations)
+    val temporarilyFilteredStations =
+        IstanbulRailData.allStations.filter { station ->
+            station.lines.first() in listOf("M1A", "M1B", "METROBUS")
+        }
+
+    MapboxBridge.populateStations(temporarilyFilteredStations)
 }
