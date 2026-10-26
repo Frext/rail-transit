@@ -121,7 +121,7 @@ object IstanbulRailData {
         Station("ST_FLORYA_AKVARYUM", "Florya Akvaryum", 40.967766, 28.797028, listOf("B1"), isTransferHub = false),
         Station("ST_FULYA", "Fulya", 41.061994, 29.007413, listOf("M7"), isTransferHub = false),
         Station("ST_GAYRETTEPE", "Gayrettepe", 41.067190, 29.010907, listOf("M11"), isTransferHub = true),
-        Station("ST_GAYRETTEPE_M2", "Gayrettepe", 41.068999, 29.010924, listOf("M2"), isTransferHub = true),
+        Station("ST_GAYRETTEPE_M2", "Gayrettepe", 41.068999, 29.010924, listOf("M2", "M11", "METROBUS"), isTransferHub = true),
         Station("ST_GEBZE", "Gebze", 40.784064, 29.409966, listOf("B1"), isTransferHub = false),
         Station("ST_GOKTURK", "Göktürk", 41.176956, 28.883667, listOf("M11"), isTransferHub = false),
         Station("ST_GOZTEPE", "Göztepe", 40.979165, 29.062559, listOf("B1"), isTransferHub = true),
@@ -133,7 +133,7 @@ object IstanbulRailData {
         Station("ST_GUZELYALI", "Güzelyalı", 40.856855, 29.283496, listOf("B1"), isTransferHub = false),
         Station("ST_GUZELYURT", "Güzelyurt", 41.006637, 28.665256, listOf("METROBUS"), isTransferHub = false),
         Station("ST_HACIOSMAN", "Hacıosman", 41.139773, 29.030436, listOf("M2"), isTransferHub = false),
-        Station("ST_HALIC", "Haliç", 41.022435, 28.966422, listOf("M2"), isTransferHub = false),
+        Station("ST_HALIC", "Haliç", 41.022434782, 28.9664222621, listOf("M2", "T5"), isTransferHub = true),
         Station("ST_HALICIOGLU", "Halıcıoğlu", 41.048658, 28.946185, listOf("METROBUS"), isTransferHub = false),
         Station("ST_HALKALI", "Halkalı", 41.017824, 28.766400, listOf("B1", "B2"), isTransferHub = true),
         Station("ST_HALKALI_CADDESI", "Halkalı Caddesi", 41.044968, 28.806727, listOf("M9"), isTransferHub = false),
@@ -192,7 +192,7 @@ object IstanbulRailData {
         Station("ST_KUMKAPI", "Kumkapı", 41.002871, 28.964202, listOf("T6"), isTransferHub = false),  // unverified: not in İBB file
         Station("ST_KURTKOY", "Kurtköy", 40.910134, 29.296283, listOf("M4"), isTransferHub = false),
         Station("ST_LALELI_ISTANBUL_UNIVERSITESI", "Laleli - İstanbul Üniversitesi", 41.009585, 28.959790, listOf("T1"), isTransferHub = false),
-        Station("ST_LEVENT", "Levent", 41.076772, 29.013692, listOf("M2"), isTransferHub = true),
+        Station("ST_LEVENT", "Levent", 41.076772, 29.013692, listOf("M2", "M6"), isTransferHub = true),
         Station("ST_LEVENT_M6", "Levent", 41.075508, 29.014527, listOf("M6"), isTransferHub = true),
         Station("ST_MACKA", "Maçka", 41.044737, 28.993950, listOf("TF1"), isTransferHub = false),
         Station("ST_MAHMUTBEY", "Mahmutbey", 41.053415, 28.83013, listOf("M3", "M7"), isTransferHub = true),
@@ -249,13 +249,13 @@ object IstanbulRailData {
         Station("ST_SEHIR_HASTANESI", "Şehir Hastanesi", 41.103310, 28.777879, listOf("M3"), isTransferHub = false),
         Station("ST_SEHITLIK", "Şehitlik", 41.033895, 28.930526, listOf("T4"), isTransferHub = false),
         Station("ST_SEYITNIZAM_AKSEMSETTIN", "Seyitnizam - Akşemsettin", 41.007844, 28.909346, listOf("T1"), isTransferHub = false),
-        Station("ST_SEYRANTEPE", "Seyrantepe", 41.101113, 28.996097, listOf("M2"), isTransferHub = false), 
+        Station("ST_SEYRANTEPE", "Seyrantepe", 41.101113, 28.996097, listOf("M2", "F3"), isTransferHub = true),
         Station("ST_SILAHTARAGA_MAHALLESI", "Silahtarağa Mahallesi", 41.065174, 28.941697, listOf("T5"), isTransferHub = false),
         Station("ST_SIRINEVLER", "Şirinevler", 40.991741, 28.845778, listOf("METROBUS, M1A"), isTransferHub = true),
         Station("ST_SIRKECI", "Sirkeci", 41.0139, 28.9772, listOf("B1", "T1", "T6"), isTransferHub = true),
-        Station("ST_SISHANE", "Şişhane", 41.029018, 28.971149, listOf("M2"), isTransferHub = false),
-        Station("ST_SISLI_MECIDIYEKOY", "Şişli - Mecidiyeköy", 41.064505, 28.992674, listOf("M2"), isTransferHub = true),
-        Station("ST_SISLI_MECIDIYEKOY_M7", "Şişli - Mecidiyeköy", 41.065230, 28.995391, listOf("M7"), isTransferHub = true),
+        Station("ST_SISHANE", "Şişhane - Zemin İstanbul", 41.0282905337, 28.9728491187, listOf("M2", "T2", "F2"), isTransferHub = true),
+        Station("ST_SISLI_MECIDIYEKOY", "Şişli - Mecidiyeköy", 41.064505, 28.992674, listOf("M2", "M7", "METROBUS"), isTransferHub = true),
+        Station("ST_SISLI_MECIDIYEKOY_M7", "Mecidiyeköy", 41.065230, 28.995391, listOf("M7", "M2"), isTransferHub = true),
         Station("ST_SITELER", "Siteler", 41.088201, 28.796514, listOf("M3"), isTransferHub = false),
         Station("ST_SOGANLI", "Soğanlı", 41.020967, 28.867084, listOf("T1"), isTransferHub = false),
         Station("ST_SOGANLIK", "Soğanlık", 40.913288, 29.192398, listOf("M4"), isTransferHub = false),
@@ -266,7 +266,7 @@ object IstanbulRailData {
         Station("ST_SULTANBEYLI", "Sultanbeyli", 40.966072, 29.272494, listOf("M5"), isTransferHub = false),
         Station("ST_SULTANCIFTLIGI", "Sultançiftliği", 41.106181, 28.860606, listOf("T4"), isTransferHub = false),
         Station("ST_SUREYYAPASA", "Süreyyapaşa", 40.950891, 29.144092, listOf("B1"), isTransferHub = false),  // unverified: not in İBB file
-        Station("ST_TAKSIM", "Taksim", 41.0369, 28.9858, listOf("M2", "F1"), isTransferHub = true),
+        Station("ST_TAKSIM", "Taksim", 41.0381565458, 28.9856591013, listOf("M2", "T2", "F1"), isTransferHub = true),
         Station("ST_TASKISLA", "Taşkışla", 41.043632, 28.990573, listOf("TF1"), isTransferHub = false),
         Station("ST_TASKOPRU", "Taşköprü", 41.072656, 28.887652, listOf("T4"), isTransferHub = false),
         Station("ST_TASOLUK", "Taşoluk", 41.1954, 28.7226, listOf("M11"), isTransferHub = false),  // unverified: not in İBB file
@@ -293,7 +293,7 @@ object IstanbulRailData {
         Station("ST_VATAN_CADDESI", "Vatan Caddesi", 41.064521, 29.024692, listOf("T4"), isTransferHub = false),  // unverified: not in İBB file
         Station("ST_VEYSEL_KARANI", "Veysel Karani", 40.968982, 29.239933, listOf("M5", "T5"), isTransferHub = true),
         Station("ST_VEYSEL_KARANI_AKSEMSETTIN", "Veysel Karani - Akşemsettin", 41.079686, 28.928102, listOf("M7"), isTransferHub = false),
-        Station("ST_VEZNECILER_ISTANBUL_UNIVERSITESI", "Vezneciler - İstanbul Üniversitesi", 41.012265, 28.959835, listOf("M2"), isTransferHub = false),
+        Station("ST_VEZNECILER_ISTANBUL_UNIVERSITESI", "Vezneciler - İstanbul Üniversitesi", 41.0122648278, 28.9598347809, listOf("M2", "T1"), isTransferHub = true),
         Station("ST_YAKACIK_ADNAN_KAHVECI", "Yakacık - Adnan Kahveci", 40.896729, 29.227198, listOf("M4"), isTransferHub = false),
         Station("ST_YAMANEVLER", "Yamanevler", 41.024155, 29.108778, listOf("M5"), isTransferHub = false),
         Station("ST_YAVUZ_SELIM", "Yavuz Selim", 41.023820, 28.863656, listOf("T1"), isTransferHub = false),
@@ -303,6 +303,7 @@ object IstanbulRailData {
         Station("ST_YENIBOSNA_M9", "Yenibosna", 40.989264, 28.838044, listOf("M9", "M1A", "METROBUS"), isTransferHub = true),
         Station("ST_YENIBOSNA_M1", "Yenibosna", 40.9893132336, 28.8367082249, listOf("M1A", "M9", "METROBUS"), isTransferHub = true),
         Station("ST_YENIKAPI", "Yenikapı", 41.005588975, 28.9504763048, listOf("M1A", "M1B", "M2", "B1", "T6"), isTransferHub = true),
+        Station("ST_YENIKAPI_M2", "Yenikapı", 41.0055856644, 28.9514201471, listOf("M2", "M1A", "MB", "B1", "T6"), isTransferHub = true),
         Station("ST_YENIMAHALLE", "Yenimahalle", 40.981733, 28.881055, listOf("B1"), isTransferHub = true),
         Station("ST_YENIMAHALLE_T4", "Yenimahalle", 41.099827, 28.862977, listOf("T4"), isTransferHub = true),
         Station("ST_YENIMAHALLE_M3", "Yenimahalle (M3)", 41.040355, 28.835942, listOf("M3"), isTransferHub = false),
@@ -434,6 +435,7 @@ object IstanbulRailData {
     private val FLORYA_AKVARYUM = station("ST_FLORYA_AKVARYUM")
     private val FULYA = station("ST_FULYA")
     private val GAYRETTEPE = station("ST_GAYRETTEPE")
+    private val GAYRETTEPE_M2 = station("ST_GAYRETTEPE_M2")
     private val GEBZE = station("ST_GEBZE")
     private val GOKTURK = station("ST_GOKTURK")
     private val GOZTEPE = station("ST_GOZTEPE")
@@ -604,6 +606,7 @@ object IstanbulRailData {
     private val YENIBOSNA = station("ST_YENIBOSNA")
     private val YENIBOSNA_M1 = station("ST_YENIBOSNA_M1")
     private val YENIKAPI = station("ST_YENIKAPI")
+    private val YENIKAPI_M2 = station("ST_YENIKAPI_M2")
     private val YENIMAHALLE = station("ST_YENIMAHALLE")
     private val YENIMAHALLE_M3 = station("ST_YENIMAHALLE_M3")
     private val YENIMAHALLE_M7 = station("ST_YENIMAHALLE_M7")
@@ -626,7 +629,7 @@ object IstanbulRailData {
     val metroLines = listOf(
         RailLine("M1A", "Yenikapı - Atatürk Havalimanı", TransportType.METRO, "#E30613", listOf(YENIKAPI, AKSARAY, EMNIYET_FATIH, TOPKAPI_ULUBATLI, BAYRAMPASA_MALTEPE_M1, SAGMALCILAR, KOCATEPE, OTOGAR, TERAZIDERE, DAVUTPASA_YTU, MERTER_M1, ZEYTINBURNU_M1, BAKIRKOY_INCIRLI, BAHCELIEVLER_M1, ATAKOY_SIRINEVLER, YENIBOSNA_M1, DTM_ISTANBUL_FUAR_MERKEZI, ATATURK_HAVALIMANI), hasNightService = true),
         RailLine("M1B", "Yenikapı - Kirazlı", TransportType.METRO, "#E30613", listOf(YENIKAPI, AKSARAY, EMNIYET_FATIH, TOPKAPI_ULUBATLI, BAYRAMPASA_MALTEPE_M1, SAGMALCILAR, KOCATEPE, OTOGAR, ESENLER, MENDERES, UCYUZLU, BAGCILAR_MEYDAN, KIRAZLI), hasNightService = true),
-        RailLine("M2", "Yenikapı - Hacıosman", TransportType.METRO, "#009640", listOf(YENIKAPI, VEZNECILER_ISTANBUL_UNIVERSITESI, HALIC, SISHANE, TAKSIM, OSMANBEY, SISLI_MECIDIYEKOY, GAYRETTEPE, LEVENT, S_4_LEVENT, SANAYI_MAHALLESI, SEYRANTEPE, ITU_AYAZAGA, ATATURK_OTO_SANAYI, DARUSSAFAKA, HACIOSMAN), hasNightService = true),
+        RailLine("M2", "Yenikapı - Hacıosman", TransportType.METRO, "#009640", listOf(YENIKAPI_M2, VEZNECILER_ISTANBUL_UNIVERSITESI, HALIC, SISHANE, TAKSIM, OSMANBEY, SISLI_MECIDIYEKOY, GAYRETTEPE_M2, LEVENT, S_4_LEVENT, SANAYI_MAHALLESI, SEYRANTEPE, ITU_AYAZAGA, ATATURK_OTO_SANAYI, DARUSSAFAKA, HACIOSMAN), hasNightService = true),
         RailLine("M3", "Bakırköy Sahil - Kayaşehir Merkez", TransportType.METRO, "#00A3E0", listOf(BAKIRKOY_SAHIL, OZGURLUK_MEYDANI, INCIRLI, HAZNEDAR, ILKYUVA, YILDIZTEPE, MOLLA_GURANI, KIRAZLI, YENIMAHALLE_M3, MAHMUTBEY, ISTOC, IKITELLI_SANAYI, TURGUT_OZAL, SITELER, BASAK_KONUTLARI, BASAKSEHIR_METROKENT, ONURKENT, SEHIR_HASTANESI, TOPLU_KONUTLAR, KAYASEHIR_MERKEZ)),
         RailLine("M4", "Kadıköy - Sabiha Gökçen Havalimanı", TransportType.METRO, "#E4007D", listOf(KADIKOY, AYRILIK_CESMESI, ACIBADEM, UNALAN, GOZTEPE, YENISAHRA, KOZYATAGI, BOSTANCI, KUCUKYALI, MALTEPE, HUZUREVI, GULSUYU, ESENKENT, HASTANE_ADLIYE, SOGANLIK, KARTAL, YAKACIK_ADNAN_KAHVECI, PENDIK, TAVSANTEPE, FEVZI_CAKMAK_HASTANE, YAYALAR_SEYHLI, KURTKOY, SABIHA_GOKCEN_HAVALIMANI), hasNightService = true),
         RailLine("M5", "Üsküdar - Sultanbeyli", TransportType.METRO, "#8E44AD", listOf(USKUDAR, FISTIKAGACI, BAGLARBASI, ALTUNIZADE, KISIKLI, BULGURLU, UMRANIYE, CARSI, YAMANEVLER, CAKMAK, IHLAMURKUYU, ALTINSEHIR, IMAM_HATIP_LISESI, DUDULLU, NECIP_FAZIL, CEKMEKOY, MECLIS, SARIGAZI, SANCAKTEPE_SEHIR_HASTANESI, SANCAKTEPE, SAMANDIRA_MERKEZ, VEYSEL_KARANI, HASANPASA, SULTANBEYLI), hasNightService = true),

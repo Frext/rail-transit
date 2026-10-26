@@ -7,7 +7,7 @@ fun main() {
     MapboxBridge.initMap()
     val temporarilyFilteredStations =
         IstanbulRailData.allStations.filter { station ->
-            station.lines.first() in listOf("M1A", "M1B", "METROBUS")
+            station.lines.first() in listOf("M1A", "M1B", "M2")
         }
 
     MapboxBridge.populateStations(temporarilyFilteredStations)
