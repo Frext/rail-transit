@@ -10,5 +10,5 @@ data class Station(
     val longitude: Double,
     val lines: List<String>,
     val isTransferHub: Boolean = false,
-    val isAccessible: Boolean = true,
+    val isUnderMaintenance: Boolean = false,
 )

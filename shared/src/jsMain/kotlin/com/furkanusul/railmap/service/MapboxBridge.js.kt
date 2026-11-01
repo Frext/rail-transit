@@ -46,7 +46,8 @@ actual object MapboxBridge {
                         "name": "${station.name}",
                         "primaryLine": "$primaryLine",
                         "lines": "$linesStr",
-                        "isTransferHub": ${station.isTransferHub}
+                        "isTransferHub": ${station.isTransferHub},
+                        "isUnderMaintenance": ${station.isUnderMaintenance}
                       }
                     }
                     """.trimIndent()
