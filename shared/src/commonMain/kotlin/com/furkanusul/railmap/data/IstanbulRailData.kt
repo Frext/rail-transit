@@ -116,6 +116,7 @@ object IstanbulRailData {
         Station("ST_ESENLER", "Esenler", 41.036692, 28.887257, listOf("M1B")),
         Station("ST_ETILER", "Etiler", 41.0823435461, 29.0375407815, listOf("M6")),
         Station("ST_EYUPSULTAN_TELEFERIK", "Eyüpsultan Teleferik", 41.0504706073, 28.9351655775, listOf("T5", "TF2"), isTransferHub = true),
+        Station("ST_EYUP", "Eyüp", 41.0500152491, 28.9340681863, listOf("TF2", "T5"), isTransferHub = true),
         Station("ST_EYUPSULTAN_DEVLET", "Eyüpsultan Devlet Hastanesi", 41.056729923, 28.9411189488, listOf("T5")),
         Station("ST_FATIH", "Fatih", 40.807510, 29.363855, listOf("B1")),
         Station("ST_FENER", "Fener", 41.0286247834, 28.9544622861, listOf("T5")),
@@ -216,7 +217,7 @@ object IstanbulRailData {
         Station("ST_LALELI_ISTANBUL_UNIVERSITESI", "Laleli - İstanbul Üniversitesi", 41.0095852413, 28.9597904528, listOf("T1", "M2"), isTransferHub = true),
         Station("ST_LEVENT", "Levent", 41.076772, 29.013692, listOf("M2", "M6"), isTransferHub = true),
         Station("ST_LEVENT_M6", "Levent", 41.0755084748, 29.0145271463, listOf("M6","M2"), isTransferHub = true),
-        Station("ST_MACKA", "Maçka", 41.044737, 28.993950, listOf("TF1")),
+        Station("ST_MACKA", "Maçka", 41.044737154, 28.9939499162, listOf("TF1")),
         Station("ST_MAHMUTBEY", "Mahmutbey", 41.0548941972, 28.8305389157, listOf("M3", "M7"), isTransferHub = true),
         Station("ST_MAHMUTBEY_M7", "Mahmutbey", 41.0549034307, 28.8315007416, listOf("M7", "M3"), isTransferHub = true),
         Station("ST_MALTEPE", "Maltepe", 40.920646, 29.133526, listOf("B1"), isTransferHub = true),
@@ -258,7 +259,7 @@ object IstanbulRailData {
         Station("ST_GUNESTEPE", "Güneştepe", 41.0289932752, 28.8609536978, listOf("T1")),
         Station("ST_PENDIK", "Pendik", 40.880207, 29.231672, listOf("B1"), isTransferHub = true),
         Station("ST_PENDIK_M4", "Pendik", 40.8887242519, 29.2385281454, listOf("M4")),
-        Station("ST_PIERRE_LOTI", "Pierre Loti", 41.054035, 28.932980, listOf("TF2")),
+        Station("ST_PIERRE_LOTI", "Piyer Loti", 41.0540348217, 28.932979553, listOf("TF2")),
         Station("ST_RAMI", "Rami", 41.0466419975, 28.915524597, listOf("T4")),
         Station("ST_SAADETDERE_MAHALLESI", "Saadetdere Mahallesi", 40.999715, 28.693001, listOf("METROBUS")),
         Station("ST_SABIHA_GOKCEN_HAVALIMANI", "Sabiha Gökçen Havalimanı", 40.9065447646, 29.3114239088, listOf("M4")),
@@ -299,7 +300,7 @@ object IstanbulRailData {
         Station("ST_GALATASARAY_LISESI", "Galatasaray Lisesi", 41.033611, 28.977500, listOf("T2")),
         Station("ST_ODAKULE", "Odakule", 41.031667, 28.976111, listOf("T2")),
         Station("ST_TUNEL", "Tünel", 41.028889, 28.974722, listOf("T2", "M2", "F2"), isTransferHub = true),
-        Station("ST_TASKISLA", "Taşkışla", 41.043632, 28.990573, listOf("TF1")),
+        Station("ST_TASKISLA", "Taşkışla", 41.0436318448, 28.9905733691, listOf("TF1")),
         Station("ST_TASKOPRU", "Taşköprü", 41.0726561721, 28.8876515183, listOf("T4")),
         Station("ST_TASOLUK", "Taşoluk", 41.2464, 28.6738, listOf("M11")),
         Station("ST_TAVSANTEPE", "Tavşantepe", 40.882088389, 29.2488374197, listOf("M4")),
@@ -475,6 +476,7 @@ object IstanbulRailData {
     private val ESENLER = station("ST_ESENLER")
     private val ETILER = station("ST_ETILER")
     private val EYUPSULTAN_TELEFERIK = station("ST_EYUPSULTAN_TELEFERIK")
+    private val EYUP = station("ST_EYUP")
     private val EYUPSULTAN_DEVLET = station("ST_EYUPSULTAN_DEVLET")
     private val FATIH = station("ST_FATIH")
     private val FENER = station("ST_FENER")
@@ -753,7 +755,7 @@ object IstanbulRailData {
 
     val cableCarLines = listOf(
         RailLine("TF1", "Maçka - Taşkışla Teleferik", TransportType.CABLE_CAR, "#9C27B0", listOf(MACKA, TASKISLA)),
-        RailLine("TF2", "Eyüpsultan - Pierre Loti Teleferik", TransportType.CABLE_CAR, "#FF5722", listOf(EYUPSULTAN_TELEFERIK, PIERRE_LOTI)),
+        RailLine("TF2", "Eyüp - Piyer Loti Teleferik", TransportType.CABLE_CAR, "#FF5722", listOf(EYUP, PIERRE_LOTI)),
     )
 
     val suburbanLines = listOf(
