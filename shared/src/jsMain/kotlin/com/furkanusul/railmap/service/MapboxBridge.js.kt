@@ -32,8 +32,8 @@ actual object MapboxBridge {
             if (w.addStationsLayerToMap != null) {
                 // Compress the entire station dataset directly into a standard GeoJSON string payload
                 val featuresJson = stations.joinToString(",") { station ->
-                    val linesStr = station.lines.joinToString(", ")
                     val primaryLine = station.lines.getOrNull(0) ?: ""
+                    val transferLinesStr = station.lines.drop(1).joinToString(", ")
 
                     """
                     {
@@ -45,7 +45,7 @@ actual object MapboxBridge {
                       "properties": {
                         "name": "${station.name}",
                         "primaryLine": "$primaryLine",
-                        "lines": "$linesStr",
+                        "transferLines": "$transferLinesStr",
                         "isTransferHub": ${station.isTransferHub},
                         "isUnderMaintenance": ${station.isUnderMaintenance}
                       }

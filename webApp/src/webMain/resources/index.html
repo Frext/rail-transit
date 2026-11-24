@@ -323,17 +323,14 @@
                     coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
                 }
 
-                const maintenanceMessage = props.isUnderMaintenance
-                    ? '<br/><strong>Under Maintenance</strong>'
-                    : '';
-
                 new mapboxgl.Popup({ offset: 10 })
                     .setLngLat(coordinates)
                     .setHTML(`
-                        <strong>${props.name}</strong><br/>
-                        <small>Hatlar: ${props.lines}</small>
-                        ${maintenanceMessage}
-                     `)
+                         <strong>${props.name}</strong><br/>
+                         <small>Primary Line: ${props.primaryLine}</small>
+                         ${props.transferLines ? `<br/><small>Transfers: ${props.transferLines}</small>` : ''}
+                         ${props.isUnderMaintenance ? '<br/><strong>Under Maintenance</strong>' : ''}
+                    `)
                     .addTo(mapInstance);
             }
 

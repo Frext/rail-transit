@@ -34,9 +34,8 @@ actual object MapboxBridge {
             if (stations.isEmpty()) return
 
             val featuresJson = stations.joinToString(",") { station ->
-                val linesStr = station.lines.joinToString(", ")
                 val primaryLine = station.lines.getOrNull(0) ?: ""
-                val escapedName = station.name.replace("\"", "\\\"")
+                val transferLinesStr = station.lines.drop(1).joinToString(", ")
 
                 """
                 {
@@ -46,9 +45,9 @@ actual object MapboxBridge {
                     "coordinates": [${station.longitude}, ${station.latitude}]
                   },
                   "properties": {
-                    "name": "$escapedName",
+                    "name": "${station.name}",
                     "primaryLine": "$primaryLine",
-                    "lines": "$linesStr",
+                    "transferLines": "$transferLinesStr",
                     "isTransferHub": ${station.isTransferHub},
                     "isUnderMaintenance": ${station.isUnderMaintenance}
                   }
