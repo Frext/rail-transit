@@ -106,6 +106,8 @@
                 'bottom-right'
             );
 
+            mapInstance.once('load', flushPendingMapData);
+
         };
 
         // Auto-initialize Mapbox on load
@@ -131,140 +133,124 @@
         let pendingGeoJsonData = null;
         let pendingRailLinesData = null;
 
-        window.addStationsLayerToMap = function(geoJsonString) {
-            if (!mapInstance) return;
-
-            const geoJsonData = JSON.parse(geoJsonString);
-
-            // FIX: Check if Mapbox is fully loaded. If it isn't ready yet, save the data and wait!
-            if (!mapInstance.isStyleLoaded()) {
-                pendingGeoJsonData = geoJsonData;
-
-                // Listen for the official Mapbox load event, then instantly execute
-                mapInstance.once('load', () => {
-                    if (pendingGeoJsonData) {
-                        renderStationsToMap(pendingGeoJsonData);
-                        pendingGeoJsonData = null; // Clear queue buffer
-                    }
-                });
-                return;
+        function flushPendingMapData() {
+            if (pendingGeoJsonData) {
+                renderStationsToMap(pendingGeoJsonData);
+                pendingGeoJsonData = null;
             }
+            if (pendingRailLinesData) {
+                renderRailLinesToMap(pendingRailLinesData);
+                pendingRailLinesData = null;
+            }
+        }
 
-            // If the map is already completely loaded, render immediately
-            renderStationsToMap(geoJsonData);
+        window.addStationsLayerToMap = function(geoJsonString) {
+            try {
+                const geoJsonData = JSON.parse(geoJsonString);
+                if (!mapInstance || !mapInstance.isStyleLoaded()) {
+                    pendingGeoJsonData = geoJsonData;
+                    return;
+                }
+
+                renderStationsToMap(geoJsonData);
+            } catch (error) {
+                console.error('Mapbox station data failed:', error);
+            }
         };
 
         window.addRailLinesLayerToMap = function(geoJsonString) {
-            if (!mapInstance) return;
-
-            let geoJsonData;
             try {
-                geoJsonData = JSON.parse(geoJsonString);
+                const geoJsonData = JSON.parse(geoJsonString);
+                if (!geoJsonData || geoJsonData.type !== 'FeatureCollection' || !Array.isArray(geoJsonData.features)) {
+                    throw new Error('Rail line data is not a GeoJSON FeatureCollection');
+                }
+
+                if (!mapInstance || !mapInstance.isStyleLoaded()) {
+                    pendingRailLinesData = geoJsonData;
+                    return;
+                }
+
+                renderRailLinesToMap(geoJsonData);
             } catch (error) {
-                console.error('Mapbox rail line data parse failed:', error);
-                return;
+                console.error('Mapbox rail line data failed:', error);
             }
-
-            if (!geoJsonData || geoJsonData.type !== 'FeatureCollection' || !Array.isArray(geoJsonData.features)) {
-                console.error('Rail line data is not a GeoJSON FeatureCollection');
-                return;
-            }
-
-            if (!mapInstance.isStyleLoaded()) {
-                pendingRailLinesData = geoJsonData;
-                mapInstance.once('load', () => {
-                    if (pendingRailLinesData) {
-                        renderRailLinesToMap(pendingRailLinesData);
-                        pendingRailLinesData = null;
-                    }
-                });
-                return;
-            }
-
-            renderRailLinesToMap(geoJsonData);
         };
 
         function renderRailLinesToMap(geoJsonData) {
-            if (!mapInstance) {
+            if (!mapInstance || !mapInstance.isStyleLoaded()) {
                 pendingRailLinesData = geoJsonData;
                 return;
             }
 
-            if (!mapInstance.isStyleLoaded()) {
-                pendingRailLinesData = geoJsonData;
-                mapInstance.once('load', () => {
-                    if (pendingRailLinesData) {
-                        renderRailLinesToMap(pendingRailLinesData);
-                        pendingRailLinesData = null;
-                    }
-                });
-                return;
-            }
-
-            if (mapInstance.getLayer('rail-lines-layer')) {
-                mapInstance.removeLayer('rail-lines-layer');
-            }
-            if (mapInstance.getSource('rail-lines-source')) {
-                mapInstance.removeSource('rail-lines-source');
-            }
-
-            mapInstance.addSource('rail-lines-source', {
-                type: 'geojson',
-                data: geoJsonData
-            });
-
-            mapInstance.addLayer({
-                id: 'rail-lines-layer',
-                type: 'line',
-                source: 'rail-lines-source',
-                layout: {
-                    'line-cap': 'round',
-                    'line-join': 'round'
-                },
-                paint: {
-                    'line-color': [
-                        'match', ['get', 'lineCode'],
-                        ['M1A', 'M1B'], '#E63946', 'M2', '#457B9D', 'M3', '#2A9D8F',
-                        'M4', '#F4A261', 'M5', '#8338EC', 'M6', '#3A86FF',
-                        'M7', '#FF006E', 'M8', '#FB5607', 'M9', '#06D6A0',
-                        'M11', '#118AB2', 'T1', '#073B4C', 'T2', '#EF476F',
-                        'T3', '#FFD166', 'T4', '#588157', 'T5', '#3D5A80',
-                        'T6', '#9B5DE5', 'F1', '#F15BB5', 'F2', '#00BBF9',
-                        'F3', '#00F5D4', 'F4', '#DDA15E', 'TF1', '#BC6C25',
-                        'TF2', '#606C38', 'B1', '#00f8ff', 'B2', '#7209B7',
-                        'METROBUS', '#C1121F',
-                        '#000000'
-                    ],
-                    'line-width': 3,
-                    'line-opacity': 0.9
+            try {
+                if (mapInstance.getLayer('rail-lines-layer')) {
+                    mapInstance.removeLayer('rail-lines-layer');
                 }
-            });
+                if (mapInstance.getSource('rail-lines-source')) {
+                    mapInstance.removeSource('rail-lines-source');
+                }
 
-            if (mapInstance.getLayer('rail-stations-layer')) {
-                mapInstance.moveLayer('rail-lines-layer', 'rail-stations-layer');
+                mapInstance.addSource('rail-lines-source', {
+                    type: 'geojson',
+                    data: geoJsonData
+                });
+
+                mapInstance.addLayer({
+                    id: 'rail-lines-layer',
+                    type: 'line',
+                    source: 'rail-lines-source',
+                    layout: {
+                        'line-cap': 'round',
+                        'line-join': 'round'
+                    },
+                    paint: {
+                        'line-color': [
+                            'match', ['get', 'lineCode'],
+                            ['M1A', 'M1B'], '#E63946', 'M2', '#457B9D', 'M3', '#2A9D8F',
+                            'M4', '#F4A261', 'M5', '#8338EC', 'M6', '#3A86FF',
+                            'M7', '#FF006E', 'M8', '#FB5607', 'M9', '#06D6A0',
+                            'M11', '#118AB2', 'T1', '#073B4C', 'T2', '#EF476F',
+                            'T3', '#FFD166', 'T4', '#588157', 'T5', '#3D5A80',
+                            'T6', '#9B5DE5', 'F1', '#F15BB5', 'F2', '#00BBF9',
+                            'F3', '#00F5D4', 'F4', '#DDA15E', 'TF1', '#BC6C25',
+                            'TF2', '#606C38', 'B1', '#00f8ff', 'B2', '#7209B7',
+                            'METROBUS', '#C1121F',
+                            '#000000'
+                        ],
+                        'line-width': 3,
+                        'line-opacity': 0.9
+                    }
+                }, mapInstance.getLayer('rail-stations-layer') ? 'rail-stations-layer' : undefined);
+            } catch (error) {
+                console.error('Mapbox rail line rendering failed:', error);
             }
         }
 
         // Extracted core function containing your clean canvas layer parameters
         function renderStationsToMap(geoJsonData) {
-            if (mapInstance.getLayer('rail-stations-layer')) {
-                mapInstance.removeLayer('rail-stations-layer');
+            if (!mapInstance || !mapInstance.isStyleLoaded()) {
+                pendingGeoJsonData = geoJsonData;
+                return;
             }
-            if (mapInstance.getLayer('maintenance-stations-layer')) {
-                mapInstance.removeLayer('maintenance-stations-layer');
-            }
-            if (mapInstance.getSource('istanbul-rail-source')) {
-                mapInstance.removeSource('istanbul-rail-source');
-            }
+            try {
+                if (mapInstance.getLayer('maintenance-stations-layer')) {
+                    mapInstance.removeLayer('maintenance-stations-layer');
+                }
+                if (mapInstance.getLayer('rail-stations-layer')) {
+                    mapInstance.removeLayer('rail-stations-layer');
+                }
+                if (mapInstance.getSource('istanbul-rail-source')) {
+                    mapInstance.removeSource('istanbul-rail-source');
+                }
 
-            // 1. Inject the parsed vector source dataset
-            mapInstance.addSource('istanbul-rail-source', {
-                type: 'geojson',
-                data: geoJsonData
-            });
+                // 1. Inject the parsed vector source dataset
+                mapInstance.addSource('istanbul-rail-source', {
+                    type: 'geojson',
+                    data: geoJsonData
+                });
 
-            // 2. Add the circle layer with data-driven transit styles
-            mapInstance.addLayer({
+                // 2. Add the circle layer with data-driven transit styles
+                mapInstance.addLayer({
                 id: 'rail-stations-layer',
                 type: 'circle',
                 source: 'istanbul-rail-source',
@@ -303,10 +289,10 @@
                     'circle-opacity': ['coalesce',
                         ['get', 'opacity'], 1]
                 }
-            });
+                });
 
-            // Show stations under maintenance
-            mapInstance.addLayer({
+                // Show stations under maintenance
+                mapInstance.addLayer({
                 id: 'maintenance-stations-layer',
                 type: 'symbol',
                 source: 'istanbul-rail-source',
@@ -327,7 +313,7 @@
                     'text-halo-color': '#000000',
                     'text-halo-width': 1
                 }
-            });
+                });
 
             function showStationPopup(e){
                 const coordinates = e.features[0].geometry.coordinates.slice();
@@ -359,16 +345,19 @@
                 mapInstance.getCanvas().style.cursor = '';
             }
 
-            // 3. Setup click listeners for information popup windows
-            mapInstance.on('click', 'rail-stations-layer', showStationPopup);
-            mapInstance.on('click', 'maintenance-stations-layer', showStationPopup);
+                // 3. Setup click listeners for information popup windows
+                mapInstance.on('click', 'rail-stations-layer', showStationPopup);
+                mapInstance.on('click', 'maintenance-stations-layer', showStationPopup);
 
-            // Cursor effects for interface polish
-            mapInstance.on('mouseenter', 'rail-stations-layer', enterCursor);
-            mapInstance.on('mouseenter', 'maintenance-stations-layer', enterCursor);
+                // Cursor effects for interface polish
+                mapInstance.on('mouseenter', 'rail-stations-layer', enterCursor);
+                mapInstance.on('mouseenter', 'maintenance-stations-layer', enterCursor);
 
-            mapInstance.on('mouseleave', 'rail-stations-layer', leaveCursor);
-            mapInstance.on('mouseleave', 'maintenance-stations-layer', leaveCursor);
+                mapInstance.on('mouseleave', 'rail-stations-layer', leaveCursor);
+                mapInstance.on('mouseleave', 'maintenance-stations-layer', leaveCursor);
+            } catch (error) {
+                console.error('Mapbox station rendering failed:', error);
+            }
         }
     </script>
 
