@@ -66,6 +66,7 @@
 
         let mapInstance = null;
         let stationMarkers = [];
+        let mapReady = false;
 
         window.initMapboxMap = function(token, containerId, zoom) {
             if (mapInstance)
@@ -106,7 +107,10 @@
                 'bottom-right'
             );
 
-            mapInstance.once('load', flushPendingMapData);
+            mapInstance.once('load', function() {
+                mapReady = true;
+                flushPendingMapData();
+            });
 
         };
 
@@ -147,7 +151,7 @@
         window.addStationsLayerToMap = function(geoJsonString) {
             try {
                 const geoJsonData = JSON.parse(geoJsonString);
-                if (!mapInstance || !mapInstance.isStyleLoaded()) {
+                if (!mapInstance || !mapReady) {
                     pendingGeoJsonData = geoJsonData;
                     return;
                 }
@@ -159,13 +163,16 @@
         };
 
         window.addRailLinesLayerToMap = function(geoJsonString) {
+            const geoJsonData = JSON.parse(geoJsonString);
+            console.log('Rail data received:', geoJsonData.features?.length);
+
             try {
                 const geoJsonData = JSON.parse(geoJsonString);
                 if (!geoJsonData || geoJsonData.type !== 'FeatureCollection' || !Array.isArray(geoJsonData.features)) {
                     throw new Error('Rail line data is not a GeoJSON FeatureCollection');
                 }
 
-                if (!mapInstance || !mapInstance.isStyleLoaded()) {
+                if (!mapInstance || !mapReady) {
                     pendingRailLinesData = geoJsonData;
                     return;
                 }
@@ -177,7 +184,7 @@
         };
 
         function renderRailLinesToMap(geoJsonData) {
-            if (!mapInstance || !mapInstance.isStyleLoaded()) {
+            if (!mapInstance || !mapReady) {
                 pendingRailLinesData = geoJsonData;
                 return;
             }
@@ -228,7 +235,7 @@
 
         // Extracted core function containing your clean canvas layer parameters
         function renderStationsToMap(geoJsonData) {
-            if (!mapInstance || !mapInstance.isStyleLoaded()) {
+            if (!mapInstance || !mapReady) {
                 pendingGeoJsonData = geoJsonData;
                 return;
             }
