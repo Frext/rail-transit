@@ -61,4 +61,15 @@ actual object MapboxBridge {
             println("Mapbox populateStations failed: ${e.message}")
         }
     }
+
+    actual fun populateRailLines(geoJsonString: String) {
+        try {
+            val w = window.asDynamic()
+            if (w.addRailLinesLayerToMap != null) {
+                w.addRailLinesLayerToMap(geoJsonString)
+            }
+        } catch (e: Exception) {
+            println("Mapbox populateRailLines failed: ${e.message}")
+        }
+    }
 }

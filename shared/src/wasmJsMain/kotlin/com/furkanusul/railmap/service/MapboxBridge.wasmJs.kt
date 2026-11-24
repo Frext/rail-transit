@@ -16,6 +16,10 @@ private fun jsCenterOn(lat: Double, lon: Double, zoom: Double): Unit =
 private fun jsAddStationsLayer(geoJsonStr: String): Unit =
     js("{ if (window.addStationsLayerToMap) { window.addStationsLayerToMap(geoJsonStr); } }")
 
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun jsAddRailLinesLayer(geoJsonStr: String): Unit =
+    js("{ if (window.addRailLinesLayerToMap) { window.addRailLinesLayerToMap(geoJsonStr); } }")
+
 actual object MapboxBridge {
     actual fun initMap(token: String?) {
         jsInitMap(token)
@@ -59,5 +63,9 @@ actual object MapboxBridge {
         } catch (e: Exception) {
             println("Mapbox populateStations failed: ${e.message}")
         }
+    }
+
+    actual fun populateRailLines(geoJsonString: String) {
+        jsAddRailLinesLayer(geoJsonString)
     }
 }
