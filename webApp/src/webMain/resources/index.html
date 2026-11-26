@@ -308,11 +308,7 @@
                         14, 10
                     ],
                     'circle-stroke-width': 1,
-                    'circle-stroke-color': [
-                        'case',
-                        ['get', 'isTransferHub'], '#000000',
-                        ['get', 'circle-color']
-                    ],
+                    'circle-stroke-color': ['get', 'circle-color'],
                     'circle-opacity': ['coalesce',
                         ['get', 'opacity'], 1]
                 }
