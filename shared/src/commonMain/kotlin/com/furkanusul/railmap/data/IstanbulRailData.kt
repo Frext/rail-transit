@@ -294,7 +294,7 @@ object IstanbulRailData {
         Station("ST_SULTANCIFTLIGI", "Sultançiftliği", 41.1061810067, 28.8606058814, listOf("T4")),
         Station("ST_SUREYYAPASA", "Süreyya Plajı", 40.9268299859, 29.1242047148, listOf("B1")),
         Station("ST_TAKSIM", "Taksim", 41.0381565458, 28.9856591013, listOf("M2", "T2", "F1"), isTransferHub = true),
-        Station("ST_TAKSIM_T2", "Taksim", 41.0372, 28.9858, listOf("T2", "M2", "F1"), isTransferHub = true),
+        Station("ST_TAKSIM_T2", "Taksim", 41.0364439551, 28.9848224845, listOf("T2", "M2", "F1"), isTransferHub = true),
         Station("ST_TAKSIM_F1", "Taksim", 41.0366106262, 28.986995331, listOf("F1", "M2", "T2"), isTransferHub = true),
         Station("ST_HUSEYIN_AGA_CAMII", "Hüseyin Ağa Camii", 41.035000, 28.980556, listOf("T2")),
         Station("ST_GALATASARAY_LISESI", "Galatasaray Lisesi", 41.033611, 28.977500, listOf("T2")),
