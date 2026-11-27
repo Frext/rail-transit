@@ -14,20 +14,15 @@ data class IstanbulTime(
 
 object ScheduleEngine {
 
-    val NIGHT_METRO_LINES = setOf("M1A", "M1B", "M2", "M4", "M5", "M6", "M7")
-
     /**
      * Evaluates real-time or simulated service status for a given line.
      */
     fun evaluateStatus(line: RailLine, time: IstanbulTime): LineStatus {
         val totalMinutes = time.hour * 60 + time.minute
-        val isFriday = time.dayOfWeek == DayOfWeek.FRIDAY
-        val isSaturday = time.dayOfWeek == DayOfWeek.SATURDAY
-        val isSunday = time.dayOfWeek == DayOfWeek.SUNDAY
 
         // 1. Metrobus (24/7)
         if (line.type == TransportType.METROBUS || line.is24HourEveryday) {
-            val isNight = time.hour in 1..4
+            val isNight = time.hour in 0..5
             return LineStatus(
                 lineCode = line.code,
                 state = ServiceState.METROBUS_24H,
@@ -49,30 +44,20 @@ object ScheduleEngine {
             )
         }
 
-        // 3. Suburban Line B2 (Halkalı - Bahçeşehir)
-        if (line.code == "B2") {
-            val isPeakTime = (totalMinutes in (390..480)) || (totalMinutes in (1110..1200)) // 06:30-08:00 & 18:30-20:00
-            val isNightClosed = time.hour >= 21 || time.hour < 6
-            return LineStatus(
-                lineCode = line.code,
-                state = if (isNightClosed) ServiceState.CLOSED else if (isPeakTime) ServiceState.ACTIVE else ServiceState.LIMITED_SCHEDULE,
-                frequencyMinutes = if (isPeakTime) 30 else 60,
-                statusMessage = if (isNightClosed) "Kapalı" else "Belirli Saatlerde Tren Seferleri",
-                operatingHoursDescription = "Sabah & Akşam Seferleri"
-            )
+        // Weekend night service runs Friday 06:00 through Sunday 00:00.
+        val isNightMetro = line.hasNightService && when (time.dayOfWeek) {
+            DayOfWeek.FRIDAY -> time.hour >= 22
+            DayOfWeek.SATURDAY -> time.hour < 6 || time.hour >= 22
+            else -> false
         }
 
-        // 4. Night Metro Rules (Weekend 00:00 - 06:00 on Fri->Sat and Sat->Sun)
-        val isNightHours = time.hour in 0..5
-        val isWeekendNight = (isSaturday && isNightHours) || (isSunday && isNightHours) || (isFriday && time.hour >= 24)
-
-        if (isNightHours && isWeekendNight && line.code in NIGHT_METRO_LINES) {
+        if (isNightMetro) {
             return LineStatus(
                 lineCode = line.code,
                 state = ServiceState.NIGHT_METRO,
                 frequencyMinutes = 20,
                 statusMessage = "Gece Metrosu Aktif (20 dk aralıkla)",
-                operatingHoursDescription = "Hafta Sonu 24 Saat Kesintisiz"
+                operatingHoursDescription = "Cuma 06:00 - Pazar 00:00 Kesintisiz"
             )
         }
 

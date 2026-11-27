@@ -19,16 +19,46 @@ class ScheduleEngineTest {
         
         val night = ScheduleEngine.evaluateStatus(metrobus, IstanbulTime(DayOfWeek.TUESDAY, 3, 15))
         assertEquals(ServiceState.METROBUS_24H, night.state)
+        assertEquals(12, night.frequencyMinutes)
+
+        val midnight = ScheduleEngine.evaluateStatus(metrobus, IstanbulTime(DayOfWeek.SATURDAY, 0, 0))
+        assertEquals(12, midnight.frequencyMinutes)
+
+        val earlyMorning = ScheduleEngine.evaluateStatus(metrobus, IstanbulTime(DayOfWeek.SUNDAY, 5, 59))
+        assertEquals(12, earlyMorning.frequencyMinutes)
     }
 
     @Test
-    fun testNightMetroOnWeekendNight() {
+    fun nightMetroRunsDuringFridayAndSaturdayNightsWithinWeekendWindow() {
         val m2 = IstanbulRailData.allLines.first { it.code == "M2" }
-        
-        // Saturday 03:00 AM -> Night Metro active
-        val nightStatus = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.SATURDAY, 3, 0))
-        assertEquals(ServiceState.NIGHT_METRO, nightStatus.state)
-        assertEquals(20, nightStatus.frequencyMinutes)
+
+        val beforeWindow = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.FRIDAY, 5, 59))
+        assertEquals(ServiceState.CLOSED, beforeWindow.state)
+
+        val windowStart = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.FRIDAY, 6, 0))
+        assertEquals(ServiceState.ACTIVE, windowStart.state)
+
+        val fridayNight = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.FRIDAY, 22, 0))
+        assertEquals(ServiceState.NIGHT_METRO, fridayNight.state)
+
+        val saturdayEarlyMorning = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.SATURDAY, 5, 59))
+        assertEquals(ServiceState.NIGHT_METRO, saturdayEarlyMorning.state)
+
+        val saturdayDaytime = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.SATURDAY, 6, 0))
+        assertEquals(ServiceState.ACTIVE, saturdayDaytime.state)
+
+        val saturdayNight = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.SATURDAY, 22, 0))
+        assertEquals(ServiceState.NIGHT_METRO, saturdayNight.state)
+
+        val windowEnd = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.SUNDAY, 0, 0))
+        assertEquals(ServiceState.CLOSED, windowEnd.state)
+    }
+
+    @Test
+    fun linesWithoutNightServiceStayClosedOvernight() {
+        val t1 = IstanbulRailData.allLines.first { it.code == "T1" }
+        val status = ScheduleEngine.evaluateStatus(t1, IstanbulTime(DayOfWeek.SATURDAY, 3, 0))
+        assertEquals(ServiceState.CLOSED, status.state)
     }
 
     @Test
