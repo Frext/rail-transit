@@ -5,9 +5,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class ServiceState {
     ACTIVE,
-    NIGHT_METRO,
-    METROBUS_24H,
-    LIMITED_SCHEDULE,
     CLOSED
 }
 

@@ -25,7 +25,7 @@ object ScheduleEngine {
             val isNight = time.hour in 0..5
             return LineStatus(
                 lineCode = line.code,
-                state = ServiceState.METROBUS_24H,
+                state = ServiceState.ACTIVE,
                 frequencyMinutes = if (isNight) 12 else 2,
                 statusMessage = if (isNight) "Gece Seferi Active (34G - 12 dk)" else "7/24 Kesintisiz Sefer (1-3 dk)",
                 operatingHoursDescription = "7 Gün 24 Saat Kesintisiz"
@@ -54,7 +54,7 @@ object ScheduleEngine {
         if (isNightMetro) {
             return LineStatus(
                 lineCode = line.code,
-                state = ServiceState.NIGHT_METRO,
+                state = ServiceState.ACTIVE,
                 frequencyMinutes = 20,
                 statusMessage = "Gece Metrosu Aktif (20 dk aralıkla)",
                 operatingHoursDescription = "Cuma 06:00 - Pazar 00:00 Kesintisiz"
