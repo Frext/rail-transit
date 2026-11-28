@@ -372,9 +372,19 @@
                 mapInstance.getCanvas().style.cursor = '';
             }
 
-                // 3. Setup click listeners for information popup windows
-                mapInstance.on('click', 'rail-stations-layer', showStationPopup);
-                mapInstance.on('click', 'maintenance-stations-layer', showStationPopup);
+                // Setup click listeners for information popup windows, prevent double popup with one click
+                mapInstance.on('click', e => {
+                    const features = mapInstance.queryRenderedFeatures(e.point, {
+                        layers: ['rail-stations-layer', 'maintenance-stations-layer']
+                    });
+
+                    if (features.length > 0) {
+                        showStationPopup({
+                            features: [features[0]],
+                            lngLat: e.lngLat
+                        });
+                    }
+                });
 
                 // Cursor effects for interface polish
                 mapInstance.on('mouseenter', 'rail-stations-layer', enterCursor);
@@ -469,7 +479,6 @@
         function updateIstanbulClock() {
             const clockElement = document.getElementById('istanbul-clock');
             const now = new Date();
-            now.setHours(2)
 
             // Update the visual clock
             clockElement.textContent = new Intl.DateTimeFormat('en-GB', {
