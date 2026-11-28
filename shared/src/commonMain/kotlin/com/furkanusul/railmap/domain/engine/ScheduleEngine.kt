@@ -20,7 +20,7 @@ object ScheduleEngine {
     fun evaluateStatus(line: RailLine, time: IstanbulTime): LineStatus {
         val totalMinutes = time.hour * 60 + time.minute
 
-        // 1. Metrobus (24/7)
+        // Metrobus (24/7)
         if (line.type == TransportType.METROBUS || line.is24HourEveryday) {
             val isNight = time.hour in 0..5
             return LineStatus(
@@ -32,7 +32,7 @@ object ScheduleEngine {
             )
         }
 
-        // 2. Teleferik (08:00 - 22:00)
+        // Cablecar (08:00 - 22:00)
         if (line.type == TransportType.CABLE_CAR) {
             val isOpen = time.hour in 8..21
             return LineStatus(
@@ -61,7 +61,7 @@ object ScheduleEngine {
             )
         }
 
-        // 5. Standard Daytime Service (06:00 - 00:00)
+        // Standard Daytime Service (06:00 - 00:00)
         val isDaytime = time.hour in 6..23
         if (isDaytime) {
             val isPeakHours = (totalMinutes in 450..570) || (totalMinutes in 1020..1170) // 07:30-09:30 & 17:00-19:30
@@ -75,7 +75,7 @@ object ScheduleEngine {
             )
         }
 
-        // 6. Closed overnight
+        // Closed overnight
         return LineStatus(
             lineCode = line.code,
             state = ServiceState.CLOSED,

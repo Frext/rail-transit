@@ -65,16 +65,13 @@
         window.MAPBOX_TOKEN = 'pk.eyJ1IjoiZnVya2FudXN1bCIsImEiOiJjbXU1YWJhenIwczNkMnpzODQzMjBweTBnIn0.1Y0nfW7Mjq-d6c95y04zQg';
 
         let mapInstance = null;
-        let stationMarkers = [];
         let mapReady = false;
 
         window.initMapboxMap = function(token, containerId, zoom) {
             if (mapInstance)
                 return;
 
-            const validToken = (typeof token === 'string' && token.length > 20) ? token : window.MAPBOX_TOKEN;
-
-            mapboxgl.accessToken = validToken;
+            mapboxgl.accessToken = (typeof token === 'string' && token.length > 20) ? token : window.MAPBOX_TOKEN;
 
             const istanbulBounds = [
                 [28.45, 40.70],
@@ -123,16 +120,6 @@
             });
         }
 
-        window.centerMapOn = function(lat, lon, zoom) {
-            if (mapInstance) {
-                mapInstance.flyTo({
-                    center: [lon, lat],
-                    zoom: zoom || 14,
-                    essential: true
-                });
-            }
-        };
-
         // Variable to store data if Kotlin sends it before the map finishes loading over the web network
         let pendingGeoJsonData = null;
         let pendingRailLinesData = null;
@@ -163,9 +150,6 @@
         };
 
         window.addRailLinesLayerToMap = function(geoJsonString) {
-            const geoJsonData = JSON.parse(geoJsonString);
-            console.log('Rail data received:', geoJsonData.features?.length);
-
             try {
                 const geoJsonData = JSON.parse(geoJsonString);
                 if (!geoJsonData || geoJsonData.type !== 'FeatureCollection' || !Array.isArray(geoJsonData.features)) {
@@ -238,6 +222,8 @@
                         'line-opacity': 0.9
                     }
                 }, mapInstance.getLayer('rail-stations-layer') ? 'rail-stations-layer' : undefined);
+
+                applyPendingRailLinesStatuses();
             } catch (error) {
                 console.error('Mapbox rail line rendering failed:', error);
             }
@@ -335,8 +321,9 @@
                     'text-color': '#FFD400',
                     'text-halo-color': '#000000',
                     'text-halo-width': 1
-                }
-                });
+                }});
+
+                applyPendingRailLinesStatuses();
 
             function showStationPopup(e){
                 const coordinates = e.features[0].geometry.coordinates.slice();
@@ -379,6 +366,81 @@
                 console.error('Mapbox station rendering failed:', error);
             }
         }
+
+        let pendingRailLineStatuses = null;
+
+        function applyPendingRailLinesStatuses() {
+            if (
+                pendingRailLineStatuses === null ||
+                !mapReady ||
+                !mapInstance)
+                return;
+
+            try {
+                const statuses = pendingRailLineStatuses;
+
+                if (mapInstance.getLayer('rail-lines-layer')) {
+                    const lineOpacity = ['match', ['get', 'lineCode']];
+
+                    for (const [lineCode, state] of Object.entries(statuses)) {
+                        lineOpacity.push(lineCode, state === 'CLOSED' ? 0.1 : 1);
+                    }
+
+                    lineOpacity.push(1)
+
+                    mapInstance.setPaintProperty(
+                        'rail-lines-layer',
+                        'line-opacity',
+                        lineOpacity
+                    );
+                }
+
+                if (mapInstance.getLayer('rail-stations-layer')) {
+                    const activeLineChecks = Object.entries(statuses)
+                        .filter(([, state]) => state === 'ACTIVE')
+                        .map(([lineCode]) => [
+                            'any',
+                            ['==', ['get', 'primaryLine'], lineCode],
+                        ]);
+
+                    const stationOpacity = [
+                        'case',
+                        activeLineChecks.length
+                            ? ['any', ...activeLineChecks]
+                            : false,
+                        1,
+                        0.15
+                    ];
+
+                    mapInstance.setPaintProperty(
+                        'rail-stations-layer',
+                        'circle-opacity',
+                        stationOpacity
+                    );
+
+                    mapInstance.setPaintProperty(
+                        'rail-stations-layer',
+                        'circle-stroke-opacity',
+                        stationOpacity
+                    );
+                }
+            } catch (error) {
+                console.error('Rail line status update failed:', error);
+            }
+        }
+
+
+        window.updateRailLinesStatus = function (statusesJson) {
+            try {
+                pendingRailLineStatuses = typeof statusesJson === 'string'
+                    ? JSON.parse(statusesJson)
+                    : statusesJson;
+
+                applyPendingRailLinesStatuses();
+            } catch (error) {
+                console.error('Rail line status update failed:', error);
+            }
+        };
     </script>
 
     <div id="istanbul-clock" aria-live="polite" title="Istanbul Date & Time"></div>
@@ -386,19 +448,37 @@
     <script>
         function updateIstanbulClock() {
             const clockElement = document.getElementById('istanbul-clock');
+            const now = new Date();
 
+            // Update the visual clock
             clockElement.textContent = new Intl.DateTimeFormat(undefined, {
                 timeZone: 'Europe/Istanbul',
                 dateStyle: 'medium',
                 timeStyle: 'short'
-            }).format(new Date());
+            }).format(now);
+
+            // Update line status
+            const parts = Object.fromEntries(
+                new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'Europe/Istanbul',
+                    weekday: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hourCycle: 'h23'
+                }).formatToParts(now).map(({ type, value }) => [type, value])
+            );
+
+            window.onIstanbulTimeChanged?.(
+                parts.weekday,
+                Number(parts.hour),
+                Number(parts.minute)
+            );
         }
 
         updateIstanbulClock();
         setInterval(updateIstanbulClock, 40000);
     </script>
 
-    <!-- Application Script -->
     <script type="application/javascript" src="webApp.js"></script>
 </body>
 </html>

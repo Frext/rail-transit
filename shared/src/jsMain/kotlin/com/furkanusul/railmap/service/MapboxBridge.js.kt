@@ -2,6 +2,7 @@ package com.furkanusul.railmap.service
 
 import com.furkanusul.railmap.domain.model.Station
 import kotlinx.browser.window
+import kotlinx.serialization.json.Json
 
 actual object MapboxBridge {
     actual fun initMap(token: String?) {
@@ -12,17 +13,6 @@ actual object MapboxBridge {
             }
         } catch (e: Exception) {
             println("Mapbox init failed: ${e.message}")
-        }
-    }
-
-    actual fun centerOn(latitude: Double, longitude: Double, zoom: Double) {
-        try {
-            val w = window.asDynamic()
-            if (w.centerMapOn != null) {
-                w.centerMapOn(latitude, longitude, zoom)
-            }
-        } catch (e: Exception) {
-            println("Mapbox center failed: ${e.message}")
         }
     }
 
@@ -70,6 +60,37 @@ actual object MapboxBridge {
             }
         } catch (e: Exception) {
             println("Mapbox populateRailLines failed: ${e.message}")
+        }
+    }
+
+    actual fun setClockTimestampHandler(handler: (String, Int, Int) -> Unit) {
+        try {
+            val w = window.asDynamic()
+
+            w.onIstanbulTimeChanged = {
+                    weekday: String,
+                    hour: Int,
+                    minute: Int ->
+                handler(weekday, hour, minute)
+            }
+
+            // Retrigger if the first clock update was invoked before kotlin callback was registered.
+            if (w.updateIstanbulClock != null) {
+                w.updateIstanbulClock()
+            }
+        } catch (e: Exception) {
+            println("Mapbox onIstanbulTimeChanged failed: ${e.message}")
+        }
+    }
+
+    actual fun updateRailLinesStatus(statusesJson: String) {
+        try {
+            val w = window.asDynamic()
+            if (w.updateRailLinesStatus != null) {
+                w.updateRailLinesStatus(statusesJson)
+            }
+        } catch (e: Exception) {
+            println("Mapbox updateRailLinesStatus failed: ${e.message}")
         }
     }
 }

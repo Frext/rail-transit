@@ -1,16 +1,12 @@
 package com.furkanusul.railmap.service
 
 import com.furkanusul.railmap.domain.model.Station
+import kotlinx.serialization.json.Json
 import kotlin.js.ExperimentalWasmJsInterop
 
 @OptIn(ExperimentalWasmJsInterop::class)
 private fun jsInitMap(token: String?): Unit =
     js("{ if (window.initMapboxMap) { window.initMapboxMap(token || null, 'map', 11.5); } }")
-
-@OptIn(ExperimentalWasmJsInterop::class)
-private fun jsCenterOn(lat: Double, lon: Double, zoom: Double): Unit =
-    js("{ if (window.centerMapOn) { window.centerMapOn(lat, lon, zoom); } }")
-
 
 @OptIn(ExperimentalWasmJsInterop::class)
 private fun jsAddStationsLayer(geoJsonStr: String): Unit =
@@ -20,13 +16,29 @@ private fun jsAddStationsLayer(geoJsonStr: String): Unit =
 private fun jsAddRailLinesLayer(geoJsonStr: String): Unit =
     js("{ if (window.addRailLinesLayerToMap) { window.addRailLinesLayerToMap(geoJsonStr); } }")
 
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun jsSetClockTimestampHandler(
+    handler: (String, Int, Int) -> Unit
+): Unit = js(
+    """
+    {
+        window.onIstanbulTimeChanged = (weekday, hour, minute) =>
+            handler(weekday, hour, minute);
+
+        // Retrigger if the first clock update was invoked before kotlin callback was registered.     
+        if (window.updateIstanbulClock) {
+            window.updateIstanbulClock();
+        }
+    }
+    """
+)
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun jsUpdateRailLinesStatus(statusesJson: String): Unit =
+    js("{ if (window.updateRailLinesStatus) { window.updateRailLinesStatus(statusesJson); } }")
+
 actual object MapboxBridge {
     actual fun initMap(token: String?) {
         jsInitMap(token)
-    }
-
-    actual fun centerOn(latitude: Double, longitude: Double, zoom: Double) {
-        jsCenterOn(latitude, longitude, zoom)
     }
 
     actual fun populateStations(stations: List<Station>) {
@@ -66,5 +78,13 @@ actual object MapboxBridge {
 
     actual fun populateRailLines(geoJsonString: String) {
         jsAddRailLinesLayer(geoJsonString)
+    }
+
+    actual fun setClockTimestampHandler(handler: (String, Int, Int) -> Unit) {
+        jsSetClockTimestampHandler(handler)
+    }
+
+    actual fun updateRailLinesStatus(statusesJson: String) {
+        jsUpdateRailLinesStatus(statusesJson)
     }
 }

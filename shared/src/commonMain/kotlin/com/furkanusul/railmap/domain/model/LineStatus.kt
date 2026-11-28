@@ -3,7 +3,7 @@ package com.furkanusul.railmap.domain.model
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class ServiceState {
+public enum class ServiceState {
     ACTIVE,
     CLOSED
 }
