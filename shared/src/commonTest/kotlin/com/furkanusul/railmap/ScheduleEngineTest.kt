@@ -36,7 +36,7 @@ class ScheduleEngineTest {
         val m2 = IstanbulRailData.allLines.first { it.code == "M2" }
 
         val beforeWindow = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.FRIDAY, 5, 59))
-        assertEquals(ServiceState.CLOSED, beforeWindow.state)
+        assertEquals(ServiceState.INACTIVE, beforeWindow.state)
 
         val windowStart = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.FRIDAY, 6, 0))
         assertEquals(ServiceState.ACTIVE, windowStart.state)
@@ -55,14 +55,14 @@ class ScheduleEngineTest {
         assertEquals(ServiceState.ACTIVE, saturdayNight.state)
 
         val windowEnd = ScheduleEngine.evaluateStatus(m2, IstanbulTime(DayOfWeek.SUNDAY, 0, 0))
-        assertEquals(ServiceState.CLOSED, windowEnd.state)
+        assertEquals(ServiceState.INACTIVE, windowEnd.state)
     }
 
     @Test
     fun linesWithoutNightServiceStayClosedOvernight() {
         val t1 = IstanbulRailData.allLines.first { it.code == "T1" }
         val status = ScheduleEngine.evaluateStatus(t1, IstanbulTime(DayOfWeek.SATURDAY, 3, 0))
-        assertEquals(ServiceState.CLOSED, status.state)
+        assertEquals(ServiceState.INACTIVE, status.state)
     }
 
     @Test
@@ -73,6 +73,6 @@ class ScheduleEngineTest {
         assertEquals(ServiceState.ACTIVE, openStatus.state)
         
         val closedStatus = ScheduleEngine.evaluateStatus(tf1, IstanbulTime(DayOfWeek.MONDAY, 23, 30))
-        assertEquals(ServiceState.CLOSED, closedStatus.state)
+        assertEquals(ServiceState.INACTIVE, closedStatus.state)
     }
 }

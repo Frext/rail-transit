@@ -15,39 +15,91 @@ data class IstanbulTime(
 object ScheduleEngine {
 
     /**
-     * Evaluates real-time or simulated service status for a given line.
+     * Evaluates service status for a given line.
      */
     fun evaluateStatus(line: RailLine, time: IstanbulTime): LineStatus {
         val totalMinutes = time.hour * 60 + time.minute
 
-        // Metrobus (24/7)
+        // Metrobus
         if (line.type == TransportType.METROBUS || line.is24HourEveryday) {
             val isNight = time.hour in 0..5
             return LineStatus(
                 lineCode = line.code,
                 state = ServiceState.ACTIVE,
-                frequencyMinutes = if (isNight) 12 else 2,
-                statusMessage = if (isNight) "Gece Seferi Active (34G - 12 dk)" else "7/24 Kesintisiz Sefer (1-3 dk)",
-                operatingHoursDescription = "7 Gün 24 Saat Kesintisiz"
+                statusMessage = if (isNight) "Night Service" else "Day Service",
+                operatingHoursDescription = "24/7"
             )
         }
 
-        // Cablecar (08:00 - 22:00)
+        // Cable car
         if (line.type == TransportType.CABLE_CAR) {
             val isOpen = time.hour in 8..21
             return LineStatus(
                 lineCode = line.code,
-                state = if (isOpen) ServiceState.ACTIVE else ServiceState.CLOSED,
-                frequencyMinutes = if (isOpen) 8 else 0,
-                statusMessage = if (isOpen) "Açık (Her 8 dk)" else "Kapalı (08:00 - 22:00)",
+                state = if (isOpen) ServiceState.ACTIVE else ServiceState.INACTIVE,
+                statusMessage = if (isOpen) "Active" else "Inactive",
                 operatingHoursDescription = "08:00 - 22:00"
+            )
+        }
+
+        // Suburban line (Marmaray)
+        if (line.code == "B1") {
+            val isWeekendNightExtension = (time.dayOfWeek == DayOfWeek.SATURDAY || time.dayOfWeek == DayOfWeek.SUNDAY) &&
+                    totalMinutes <= (3 * 60 + 15)
+
+            // Every day between 00:00 - 01:15
+            val isRegularNightExtension = totalMinutes <= (1 * 60 + 15)
+
+            // Day service between 06:00 - 23:59
+            val isDayService = time.hour >= 6
+
+            val hasLateNightToday = time.dayOfWeek == DayOfWeek.FRIDAY || time.dayOfWeek == DayOfWeek.SATURDAY
+            val hoursDesc = if (hasLateNightToday || isWeekendNightExtension) "06:00 - 03:15" else "06:00 - 01:15"
+
+            return when {
+                isWeekendNightExtension && totalMinutes > (1 * 60 + 15) -> LineStatus(
+                    lineCode = line.code,
+                    state = ServiceState.ACTIVE,
+                    statusMessage = "Night Service",
+                    operatingHoursDescription = hoursDesc
+                )
+                isDayService || isRegularNightExtension -> LineStatus(
+                    lineCode = line.code,
+                    state = ServiceState.ACTIVE,
+                    statusMessage = "Active",
+                    operatingHoursDescription = hoursDesc
+                )
+                else -> LineStatus(
+                    lineCode = line.code,
+                    state = ServiceState.INACTIVE,
+                    statusMessage = "Inactive",
+                    operatingHoursDescription = hoursDesc
+                )
+            }
+        }
+
+        if (line.code == "T2") {
+            val isOpen = time.hour in 8..21
+            return LineStatus(
+                lineCode = line.code,
+                state = if (isOpen) ServiceState.ACTIVE else ServiceState.INACTIVE,
+                statusMessage = if (isOpen) "Active" else "Inactive",
+                operatingHoursDescription = "07:00 - 22:00"
+            )
+        }
+
+        if (line.code == "T3") {
+            return LineStatus(
+                lineCode = line.code,
+                state = ServiceState.INACTIVE,
+                statusMessage = "Under Maintenance",
+                operatingHoursDescription = ""
             )
         }
 
         // Weekend night service runs Friday 06:00 through Sunday 00:00.
         val isNightMetro = line.hasNightService && when (time.dayOfWeek) {
-            DayOfWeek.FRIDAY -> time.hour >= 22
-            DayOfWeek.SATURDAY -> time.hour < 6 || time.hour >= 22
+            DayOfWeek.SATURDAY, DayOfWeek.SUNDAY -> time.hour < 6
             else -> false
         }
 
@@ -55,22 +107,18 @@ object ScheduleEngine {
             return LineStatus(
                 lineCode = line.code,
                 state = ServiceState.ACTIVE,
-                frequencyMinutes = 20,
-                statusMessage = "Gece Metrosu Aktif (20 dk aralıkla)",
-                operatingHoursDescription = "Cuma 06:00 - Pazar 00:00 Kesintisiz"
+                statusMessage = "Night Metro",
+                operatingHoursDescription = "00:00 - 06:00"
             )
         }
 
-        // Standard Daytime Service (06:00 - 00:00)
+        // Standard daytime service
         val isDaytime = time.hour in 6..23
         if (isDaytime) {
-            val isPeakHours = (totalMinutes in 450..570) || (totalMinutes in 1020..1170) // 07:30-09:30 & 17:00-19:30
-            val frequency = if (isPeakHours) 3 else 6
             return LineStatus(
                 lineCode = line.code,
                 state = ServiceState.ACTIVE,
-                frequencyMinutes = frequency,
-                statusMessage = if (isPeakHours) "Yoğun Saat Seferi ($frequency dk)" else "Normal Sefer ($frequency dk)",
+                statusMessage = "Active",
                 operatingHoursDescription = "06:00 - 00:00"
             )
         }
@@ -78,9 +126,8 @@ object ScheduleEngine {
         // Closed overnight
         return LineStatus(
             lineCode = line.code,
-            state = ServiceState.CLOSED,
-            frequencyMinutes = 0,
-            statusMessage = "Hat Kapalı (İlk sefer 06:00)",
+            state = ServiceState.INACTIVE,
+            statusMessage = "Inactive",
             operatingHoursDescription = "06:00 - 00:00"
         )
     }

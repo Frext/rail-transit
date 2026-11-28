@@ -5,14 +5,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 public enum class ServiceState {
     ACTIVE,
-    CLOSED
+    INACTIVE
 }
 
 @Serializable
 data class LineStatus(
     val lineCode: String,
     val state: ServiceState,
-    val frequencyMinutes: Int,
     val statusMessage: String,
     val operatingHoursDescription: String
 )

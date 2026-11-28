@@ -6,6 +6,7 @@ import com.furkanusul.railmap.domain.engine.IstanbulTime
 import com.furkanusul.railmap.domain.engine.ScheduleEngine
 import com.furkanusul.railmap.service.MapboxBridge
 import kotlinx.datetime.DayOfWeek
+import kotlinx.serialization.json.Json
 
 fun main() {
     MapboxBridge.setClockTimestampHandler(::updateStatuses)
@@ -22,13 +23,11 @@ private fun updateStatuses(weekday: String, hour: Int, minute: Int) {
         minute = minute
     )
 
-    val statusesJson = IstanbulRailData.allLines.joinToString(
-        prefix = "{",
-        postfix = "}"
-    ) { line ->
-        val state = ScheduleEngine.evaluateStatus(line, scheduleTime).state
-        "\"${line.code}\":\"${state.name}\""
-    }
+    val statusesJson = Json.encodeToString(
+        IstanbulRailData.allLines.associate { line ->
+            line.code to ScheduleEngine.evaluateStatus(line, scheduleTime)
+        }
+    )
 
     MapboxBridge.updateRailLinesStatus(statusesJson)
 }

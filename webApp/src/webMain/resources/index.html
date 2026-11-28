@@ -333,13 +333,33 @@
                     coordinates[0] += e.lngLat.lng > coordinates[0] ? 360 : -360;
                 }
 
+                const status = pendingRailLineStatuses?.[props.primaryLine];
+
+                const isUnderMaintenance =
+                    props.isUnderMaintenance || status?.statusMessage === 'Under Maintenance';
+
+                const statusMarkup = isUnderMaintenance
+                    ? '<br/><strong>Under Maintenance</strong>'
+                    : `<br/><small>${[
+                        status?.statusMessage,
+                        status?.operatingHoursDescription
+                    ].filter(Boolean).join(' —— ')}</small>`
+
+                const activeTransferLines = (props.transferLines || '')
+                    .split(',')
+                    .map(line => line.trim())
+                    .filter(line => pendingRailLineStatuses?.[line]?.state === 'ACTIVE');
+
+                const transfersMarkup = activeTransferLines.length
+                    ? `<br/><small>Transfers: ${activeTransferLines.join(', ')}</small>`
+                    : '';
+
                 new mapboxgl.Popup({ offset: 10 })
                     .setLngLat(coordinates)
                     .setHTML(`
-                         <strong>${props.name}</strong><br/>
-                         <small>Primary Line: ${props.primaryLine}</small>
-                         ${props.transferLines ? `<br/><small>Transfers: ${props.transferLines}</small>` : ''}
-                         ${props.isUnderMaintenance ? '<br/><strong>Under Maintenance</strong>' : ''}
+                         <strong>${props.name} (${props.primaryLine})</strong>
+                         ${statusMarkup}
+                         ${transfersMarkup}
                     `)
                     .addTo(mapInstance);
             }
@@ -382,8 +402,8 @@
                 if (mapInstance.getLayer('rail-lines-layer')) {
                     const lineOpacity = ['match', ['get', 'lineCode']];
 
-                    for (const [lineCode, state] of Object.entries(statuses)) {
-                        lineOpacity.push(lineCode, state === 'CLOSED' ? 0.1 : 1);
+                    for (const [lineCode, status] of Object.entries(statuses)) {
+                        lineOpacity.push(lineCode, status.state === 'INACTIVE' ? 0.1 : 1);
                     }
 
                     lineOpacity.push(1)
@@ -397,7 +417,7 @@
 
                 if (mapInstance.getLayer('rail-stations-layer')) {
                     const activeLineChecks = Object.entries(statuses)
-                        .filter(([, state]) => state === 'ACTIVE')
+                        .filter(([, status]) => status.state === 'ACTIVE')
                         .map(([lineCode]) => [
                             'any',
                             ['==', ['get', 'primaryLine'], lineCode],
@@ -449,9 +469,10 @@
         function updateIstanbulClock() {
             const clockElement = document.getElementById('istanbul-clock');
             const now = new Date();
+            now.setHours(2)
 
             // Update the visual clock
-            clockElement.textContent = new Intl.DateTimeFormat(undefined, {
+            clockElement.textContent = new Intl.DateTimeFormat('en-GB', {
                 timeZone: 'Europe/Istanbul',
                 dateStyle: 'medium',
                 timeStyle: 'short'
@@ -459,7 +480,7 @@
 
             // Update line status
             const parts = Object.fromEntries(
-                new Intl.DateTimeFormat('en-US', {
+                new Intl.DateTimeFormat('en-GB', {
                     timeZone: 'Europe/Istanbul',
                     weekday: 'long',
                     hour: '2-digit',
