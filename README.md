@@ -1,4 +1,17 @@
-This is a Kotlin Multiplatform project targeting Web.
+# Istanbulray
+
+[![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat&logo=kotlin)](https://kotlinlang.org/)
+[![KMP](https://img.shields.io/badge/Framework-KMP-7F52FF?style=flat)](https://kotlinlang.org/multiplatform/)
+![Platform](https://img.shields.io/badge/Platform-Web-orange)
+
+### Video Demo: <URL HERE>
+
+This web application is an interactive railway-based transportation map for the city of Istanbul.
+
+---
+
+## 📝 Detailed Description:
+
 
 * [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
   It contains several subfolders:
@@ -7,21 +20,25 @@ This is a Kotlin Multiplatform project targeting Web.
     For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
     the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
     Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+    folder is the appropriate location. 
+    
+    Each code, has js and wasmJs version. wasmJs is for compose multiplatform apps. js is universal.
+    
+* [/shared/src/commonMain/kotlin/.../domain/engine](./shared/src/commonMain/kotlin/com/furkanusul.railmap/domain/engine)
 
-### Running the apps
-
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Web app:
-  - Wasm target (faster, modern browsers): `./gradlew :webApp:wasmJsBrowserDevelopmentRun`
-  - JS target (slower, supports older browsers): `./gradlew :webApp:jsBrowserDevelopmentRun`
+ - [LeastTransferRouteFinder](./shared/src/commonmain/kotlin/com/furkanusul.railmap/domain/engine) finds the least transfer route between a start station and an end station.
+	- It uses 0-1 Breadth-First Search (BFS) shortest-path algorithm.
+	- It returns a TransitRoute if it finds a valid and least transfer route to end station, otherwise it returns null.
+ 
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html),
-[Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/),
-[Kotlin/Wasm](https://kotl.in/wasm/)…
+## 🛠️ Built With
 
-We would appreciate your feedback on Compose/Web and Kotlin/Wasm in the public Slack channel [#compose-web](https://slack-chats.kotlinlang.org/c/compose-web).
-If you face any issues, please report them on [YouTrack](https://youtrack.jetbrains.com/newIssue?project=CMP).
+* **Language:** Kotlin
+* **Framework:** Kotlin Multiplatform
+
+---
+
+
+**2026**
