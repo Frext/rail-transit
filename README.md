@@ -10,30 +10,30 @@ This web application is an interactive railway-based transportation map for the 
 
 ---
 
-## 📝 Detailed Description:
+## Description:
 
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
+* [/shared](./shared/src) is for code that will be shared across the compose multiplatform application.
   It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location. 
+  
+  - [commonMain](./shared/src/commonMain) is for code that’s common for all targets. 
+	- Contains transit data, model, schedule engine, least transfer route finder and platform bridges.
+	
+	* [/shared/src/.../data](./shared/src/commonMain/kotlin/com/furkanusul.railmap/data)
+		- [IstanbulLineData](./shared/src/commonmain/kotlin/com/furkanusul.railmap/data) stores station names, locations, transfers, and lines.
+			- A
     
-    Each code, has js and wasmJs version. wasmJs is for compose multiplatform apps. js is universal.
-    
-* [/shared/src/.../data](./shared/src/commonMain/kotlin/com/furkanusul.railmap/data)
-	- [IstanbulLineData](./shared/src/commonmain/kotlin/com/furkanusul.railmap/data) stores station names, locations, transfers, and lines.
-		- A
-    
-* [/shared/src/.../domain/engine](./shared/src/commonMain/kotlin/com/furkanusul.railmap/domain/engine)
+	* [/shared/src/.../domain/engine](./shared/src/commonMain/kotlin/com/furkanusul.railmap/domain/engine)
+		- [LeastTransferRouteFinder](./shared/src/commonmain/kotlin/com/furkanusul.railmap/domain/engine) finds the least transfer route between a start station and an end station.
+			- It uses 0-1 Breadth-First Search (BFS) shortest-path algorithm.
+			- It returns a TransitRoute if it finds a valid and least transfer route to end station, otherwise it returns null.
+  
+  - [jsMain](./shared/src/jsMain) is for code that’s targeted for JavaScript. It's universal
+  - [wasmJsMain](./shared/src/wasmJsMain) is for code that’s targeted for Web assembly Js. It's for compose multiplatform app.
 
-	- [LeastTransferRouteFinder](./shared/src/commonmain/kotlin/com/furkanusul.railmap/domain/engine) finds the least transfer route between a start station and an end station.
-		- It uses 0-1 Breadth-First Search (BFS) shortest-path algorithm.
-		- It returns a TransitRoute if it finds a valid and least transfer route to end station, otherwise it returns null.
- 
+
+* [/webApp](./webApp) contains web application entry point (src/webMain/kotlin/.../main.kt) and HTML/Mapbox UI (src/webMain/resources/index.html).
+
 
 ---
 
