@@ -24,11 +24,15 @@ This web application is an interactive railway-based transportation map for the 
     
     Each code, has js and wasmJs version. wasmJs is for compose multiplatform apps. js is universal.
     
-* [/shared/src/commonMain/kotlin/.../domain/engine](./shared/src/commonMain/kotlin/com/furkanusul.railmap/domain/engine)
+* [/shared/src/.../data](./shared/src/commonMain/kotlin/com/furkanusul.railmap/data)
+	- [IstanbulLineData](./shared/src/commonmain/kotlin/com/furkanusul.railmap/data) stores station names, locations, transfers, and lines.
+		- A
+    
+* [/shared/src/.../domain/engine](./shared/src/commonMain/kotlin/com/furkanusul.railmap/domain/engine)
 
- - [LeastTransferRouteFinder](./shared/src/commonmain/kotlin/com/furkanusul.railmap/domain/engine) finds the least transfer route between a start station and an end station.
-	- It uses 0-1 Breadth-First Search (BFS) shortest-path algorithm.
-	- It returns a TransitRoute if it finds a valid and least transfer route to end station, otherwise it returns null.
+	- [LeastTransferRouteFinder](./shared/src/commonmain/kotlin/com/furkanusul.railmap/domain/engine) finds the least transfer route between a start station and an end station.
+		- It uses 0-1 Breadth-First Search (BFS) shortest-path algorithm.
+		- It returns a TransitRoute if it finds a valid and least transfer route to end station, otherwise it returns null.
  
 
 ---

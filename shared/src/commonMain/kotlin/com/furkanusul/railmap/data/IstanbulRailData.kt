@@ -856,6 +856,15 @@ object IstanbulRailData {
         StationTransfer("ST_YENIKAPI_M2", "ST_YENIKAPI_B1"),
         StationTransfer("ST_ZEYTINBURNU", "ST_ZEYTINBURNU_M1"),
         StationTransfer("ST_ZEYTINBURNU", "ST_ZEYTINBURNU_T1"),
-        StationTransfer("ST_ZEYTINBURNU_M1", "ST_ZEYTINBURNU_T1")
+        StationTransfer("ST_ZEYTINBURNU_M1", "ST_ZEYTINBURNU_T1"),
+        // These are for M1A and M1B
+        StationTransfer("ST_YENIKAPI", "ST_YENIKAPI"),
+        StationTransfer("ST_AKSARAY", "ST_AKSARAY"),
+        StationTransfer("ST_EMNIYET_FATIH", "ST_EMNIYET_FATIH"),
+        StationTransfer("ST_TOPKAPI_ULUBATLI", "ST_TOPKAPI_ULUBATLI"),
+        StationTransfer("ST_BAYRAMPASA_MALTEPE_M1", "ST_BAYRAMPASA_MALTEPE_M1"),
+        StationTransfer("ST_SAGMALCILAR", "ST_SAGMALCILAR"),
+        StationTransfer("ST_KOCATEPE", "ST_KOCATEPE"),
+        StationTransfer("ST_OTOGAR", "ST_OTOGAR"),
     )
 }
