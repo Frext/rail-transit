@@ -57,6 +57,7 @@ actual object MapboxBridge {
                     "coordinates": [${station.longitude}, ${station.latitude}]
                   },
                   "properties": {
+                    "stationId": "${station.id}",
                     "name": "${station.name}",
                     "primaryLine": "$primaryLine",
                     "transferLines": "$transferLinesStr",

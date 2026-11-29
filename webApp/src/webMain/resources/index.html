@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,11 +53,67 @@
             font-family: system-ui, sans-serif;
             font-size: 14px;
         }
+        #route-planner {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 10;
+            display: grid;
+            gap: 6px;
+            padding: 12px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.85);
+            color: #fff;
+            font-family: system-ui, sans-serif;
+        }
+        #route-planner select {
+            min-width: 220px;
+            padding: 6px;
+        }
     </style>
 </head>
 <body>
-    <!-- Mapbox Map Container -->
+    <!-- Mapbox map -->
     <div id="map"></div>
+
+    <!-- Station selector -->
+    <div id="route-planner">
+        <label for="departure-station">From</label>
+        <select id="departure-station">
+            <option value="">Choose departure station</option>
+        </select>
+
+        <label for="destination-station">To</label>
+        <select id="destination-station">
+            <option value="">Choose destination station</option>
+        </select>
+    </div>
+
+    <script>
+        function populateStationSelectors(geoJsonData) {
+            for (const selectId of ['departure-station', 'destination-station']) {
+                const select = document.getElementById(selectId);
+                if (!select) continue;
+
+                const placeholder = select.options[0];
+                select.replaceChildren(placeholder);
+
+                const stations = geoJsonData.features
+                    .map(({ properties }) => ({
+                        id: properties.stationId,
+                        name: properties.name + " (" + properties.primaryLine + ")"
+                    }))
+                    .sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+
+                for (const station of stations) {
+                    const option = document.createElement('option');
+                    option.value = station.id;
+                    option.textContent = station.name;
+                    select.appendChild(option);
+                }
+            }
+        }
+    </script>
 
     <!-- Mapbox Integration Helper Script -->
     <script>
@@ -138,6 +194,9 @@
         window.addStationsLayerToMap = function(geoJsonString) {
             try {
                 const geoJsonData = JSON.parse(geoJsonString);
+
+                populateStationSelectors(geoJsonData);
+
                 if (!mapInstance || !mapReady) {
                     pendingGeoJsonData = geoJsonData;
                     return;
