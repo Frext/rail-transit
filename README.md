@@ -1,10 +1,12 @@
-# Istanbulray
+# [Istanbulray](https://frext.github.io/rail-transit/)
 
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat&logo=kotlin)](https://kotlinlang.org/)
 [![KMP](https://img.shields.io/badge/Framework-KMP-7F52FF?style=flat)](https://kotlinlang.org/multiplatform/)
 ![Platform](https://img.shields.io/badge/Platform-Web-orange)
 
 ### Video Demo: <URL HERE>
+
+
 
 This web application is an interactive railway-based transportation map for the city of Istanbul.
 
@@ -34,6 +36,7 @@ This web application is an interactive railway-based transportation map for the 
 
 * [/webApp](./webApp) contains web application entry point (src/webMain/kotlin/.../main.kt) and HTML/Mapbox UI (src/webMain/resources/index.html).
 
+* [/github](.github/workflows/deploy-pages.yaml) contains github workflow parameters.
 
 ---
 
