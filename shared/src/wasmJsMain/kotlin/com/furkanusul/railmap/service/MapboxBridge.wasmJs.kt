@@ -1,7 +1,6 @@
 package com.furkanusul.railmap.service
 
 import com.furkanusul.railmap.domain.model.Station
-import kotlinx.serialization.json.Json
 import kotlin.js.ExperimentalWasmJsInterop
 
 @OptIn(ExperimentalWasmJsInterop::class)
@@ -35,6 +34,22 @@ private fun jsSetClockTimestampHandler(
 @OptIn(ExperimentalWasmJsInterop::class)
 private fun jsUpdateRailLinesStatus(statusesJson: String): Unit =
     js("{ if (window.updateRailLinesStatus) { window.updateRailLinesStatus(statusesJson); } }")
+
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun jsSetFindRouteHandler(
+    handler: (String, String) -> Unit
+): Unit = js(
+    """
+    {
+        window.onFindRouteRequested = (fromStationId, toStationId) =>
+            handler(fromStationId, toStationId);
+    }
+    """
+)
+
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun jsDisplayRouteResult(routeJson: String): Unit =
+    js("{ if (window.displayRouteResult) { window.displayRouteResult(routeJson); } }")
 
 actual object MapboxBridge {
     actual fun initMap(token: String?) {
@@ -87,5 +102,13 @@ actual object MapboxBridge {
 
     actual fun updateRailLinesStatus(statusesJson: String) {
         jsUpdateRailLinesStatus(statusesJson)
+    }
+
+    actual fun setFindRouteHandler(handler: (String, String) -> Unit) {
+        jsSetFindRouteHandler(handler)
+    }
+
+    actual fun displayRouteResult(routeJson: String) {
+        jsDisplayRouteResult(routeJson)
     }
 }

@@ -8,4 +8,6 @@ expect object MapboxBridge {
     fun populateRailLines(geoJsonString: String)
     fun setClockTimestampHandler(handler: (String, Int, Int) -> Unit)
     fun updateRailLinesStatus(statusesJson: String)
+    fun setFindRouteHandler(handler: (String, String) -> Unit)
+    fun displayRouteResult(routeJson: String)
 }

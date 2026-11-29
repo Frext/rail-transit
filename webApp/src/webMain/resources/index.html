@@ -21,26 +21,7 @@
         .mapboxgl-popup {
             font-family: system-ui, -apple-system, sans-serif;
         }
-        .station-marker {
-            width: 10px;
-            height: 10px;
-            background-color: #ffffff;
-            border: 2px solid #ffffff;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 0 4px rgba(0,0,0,0.8);
-            transition: transform 0.2s;
-        }
-        .station-marker.interchange {
-            width: 13px;
-            height: 13px;
-            border: 3px solid #ffffff;
-            box-shadow: 0 0 6px rgba(255,255,255,0.4), 0 0 6px rgba(0,0,0,0.9);
-        }
-        .station-marker:hover {
-            transform: scale(1.6);
-            z-index: 999;
-        }
+
         #istanbul-clock {
             position: fixed;
             top: 16px;
@@ -70,6 +51,19 @@
             min-width: 220px;
             padding: 6px;
         }
+        #find-route{
+            background: rgba(0, 0, 0, 0.85);
+            border-radius: 6px;
+            padding-top: 6px;
+            padding-bottom: 6px;
+            margin: 6px 20px;
+            color: #fff;
+        }
+        #route-result {
+            white-space: pre-line;
+            display: block;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
@@ -87,9 +81,14 @@
         <select id="destination-station">
             <option value="">Choose destination station</option>
         </select>
+
+        <button id="find-route" type="button">Find route</button>
+        <output id="route-result"></output>
     </div>
 
     <script>
+        window.stationNamesById = Object.create(null);
+
         function populateStationSelectors(geoJsonData) {
             for (const selectId of ['departure-station', 'destination-station']) {
                 const select = document.getElementById(selectId);
@@ -101,18 +100,80 @@
                 const stations = geoJsonData.features
                     .map(({ properties }) => ({
                         id: properties.stationId,
-                        name: properties.name + " (" + properties.primaryLine + ")"
+                        name: properties.name,
+                        primaryLine: properties.primaryLine
                     }))
                     .sort((a, b) => a.name.localeCompare(b.name, 'tr'));
 
                 for (const station of stations) {
                     const option = document.createElement('option');
                     option.value = station.id;
-                    option.textContent = station.name;
+                    option.textContent = station.name + " (" + station.primaryLine + ")";
                     select.appendChild(option);
+                }
+
+                for (const station of stations) {
+                    window.stationNamesById[station.id] = station.name;
                 }
             }
         }
+
+        document.getElementById('find-route').addEventListener('click', () => {
+            const from = document.getElementById('departure-station').value;
+            const to = document.getElementById('destination-station').value;
+            const result = document.getElementById('route-result');
+
+            if (!from || !to) {
+                result.textContent = 'Choose both stations.';
+                return;
+            }
+            if (from === to) {
+                result.textContent = 'Both stations are the same.';
+                return;
+            }
+            if (typeof window.onFindRouteRequested !== 'function') {
+                result.textContent = 'Route planner is not ready.';
+                return;
+            }
+
+            result.textContent = 'Finding route…';
+            window.onFindRouteRequested(from, to);
+        });
+
+        window.displayRouteResult = function(routeJson) {
+            const output = document.getElementById('route-result');
+            if (!output) {
+                console.error('#route-result was not found.');
+                return;
+            }
+
+            let route;
+
+            try {
+                route = typeof routeJson === 'string'
+                    ? JSON.parse(routeJson)
+                    : routeJson;
+            } catch (error) {
+                output.textContent = 'Could not read the route result.';
+                return;
+            }
+
+            if (route === null) {
+                output.textContent = 'No route found using the active lines.';
+                return;
+            }
+
+            const stationNames = route.itinerarySteps.map(step => {
+                const name = window.stationNamesById[step.stationId];
+
+                return `${name} (${step.lineCode})`;
+            });
+
+            output.textContent =
+                `Stations: ${stationNames.join(' → ')}\n` +
+                `Lines: ${route.lineCodes.join(' → ')}\n` +
+                `Transfers: ${route.transferCount}`;
+        };
     </script>
 
     <!-- Mapbox Integration Helper Script -->
@@ -532,7 +593,7 @@
         };
     </script>
 
-    <div id="istanbul-clock" aria-live="polite" title="Istanbul Date & Time"></div>
+    <div id="istanbul-clock" title="Istanbul Date & Time"></div>
 
     <script>
         function updateIstanbulClock() {

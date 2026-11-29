@@ -1,15 +1,26 @@
 package com.furkanusul.railmap.domain.engine
 
 import com.furkanusul.railmap.data.IstanbulRailData
+import kotlinx.serialization.Serializable
+
+
+@Serializable
+data class RouteStep(
+    val stationId: String,
+    val lineCode: String
+)
 
 // This is used for returning the result route
+@Serializable
 data class TransitRoute(
     // stations crossed along the path
     val stationIds: List<String>,
     // lines used in order
     val lineCodes: List<String>,
     // number of line transfers
-    val transferCount: Int
+    val transferCount: Int,
+    // overview of route. includes start, end and transfers
+    val itinerarySteps: List<RouteStep> = emptyList()
 )
 
 object LeastTransferRouteFinder {
@@ -127,10 +138,29 @@ object LeastTransferRouteFinder {
                         result
                     }
 
+                // Filter out the stations in between in the same line
+                // Only keep start, end and transfer lines
+                val itinerarySteps = path.mapIndexedNotNull { index, state ->
+                    val isEndpoint = index == 0 || index == path.lastIndex
+
+                    val lineChangesBefore = index > 0 &&
+                            path[index - 1].lineCode != state.lineCode
+
+                    val lineChangesAfter = index < path.lastIndex &&
+                            path[index + 1].lineCode != state.lineCode
+
+                    if (isEndpoint || lineChangesBefore || lineChangesAfter) {
+                        RouteStep(state.stationId, state.lineCode)
+                    } else {
+                        null
+                    }
+                }
+
                 return TransitRoute(
                     stationIds = stationIds,
                     lineCodes = lineCodes,
-                    transferCount = distance
+                    transferCount = distance,
+                    itinerarySteps = itinerarySteps
                 )
             }
 

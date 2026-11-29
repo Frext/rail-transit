@@ -2,7 +2,6 @@ package com.furkanusul.railmap.service
 
 import com.furkanusul.railmap.domain.model.Station
 import kotlinx.browser.window
-import kotlinx.serialization.json.Json
 
 actual object MapboxBridge {
     actual fun initMap(token: String?) {
@@ -94,4 +93,29 @@ actual object MapboxBridge {
             println("Mapbox updateRailLinesStatus failed: ${e.message}")
         }
     }
+
+    actual fun setFindRouteHandler(handler: (String, String) -> Unit) {
+        try {
+            val w = window.asDynamic()
+            w.onFindRouteRequested = {
+                    fromStationId: String,
+                    toStationId: String ->
+                handler(fromStationId, toStationId)
+            }
+        } catch (e: Exception) {
+            println("Mapbox setFindRouteHandler failed: ${e.message}")
+        }
+    }
+
+    actual fun displayRouteResult(routeJson: String) {
+        try {
+            val w = window.asDynamic()
+            if (w.displayRouteResult != null) {
+                w.displayRouteResult(routeJson)
+            }
+        } catch (e: Exception) {
+            println("Mapbox displayRouteResult failed: ${e.message}")
+        }
+    }
+
 }
