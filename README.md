@@ -4,8 +4,7 @@
 [![KMP](https://img.shields.io/badge/Framework-KMP-7F52FF?style=flat)](https://kotlinlang.org/multiplatform/)
 ![Platform](https://img.shields.io/badge/Platform-Web-orange)
 
-### Video Demo: <URL HERE>
-
+#### Video Demo: <https://youtu.be/yLx2GdPuIaU>
 
 
 This web application is an interactive railway-based transportation map for the city of Istanbul.
@@ -34,9 +33,12 @@ This web application is an interactive railway-based transportation map for the 
   - [wasmJsMain](./shared/src/wasmJsMain) is for code that’s targeted for Web assembly Js. It's for compose multiplatform app.
 
 
-* [/webApp](./webApp) contains web application entry point (src/webMain/kotlin/.../main.kt) and HTML/Mapbox UI (src/webMain/resources/index.html).
+* [/webApp](./webApp) contains web application entry point (main.kt) and HTML/Mapbox UI (index.html).
 
-* [/github](.github/workflows/deploy-pages.yaml) contains github workflow parameters.
+* [/github/workflow/deploy-pages.yaml](.github/workflows/deploy-pages.yaml) contains github workflow parameters for github pages.
+
+- The lines are set active or inactive according to time and operating hours automatically. 
+- The route finder doesn't use inactive lines.
 
 ---
 
