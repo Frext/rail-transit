@@ -30,7 +30,7 @@ This web application is an interactive railway-based transportation map for the 
 			- It returns a TransitRoute if it finds a valid and least transfer route to end station, otherwise it returns null.
   
   - [jsMain](./shared/src/jsMain) is for code that’s targeted for JavaScript. It's universal
-  - [wasmJsMain](./shared/src/wasmJsMain) is for code that’s targeted for Web assembly Js. It's for compose multiplatform app.
+  - [wasmJsMain](./shared/src/wasmJsMain) is for code that’s targeted for Web assembly Js. It's for multiplatform web app.
 
 
 * [/webApp](./webApp) contains web application entry point (main.kt) and HTML/Mapbox UI (index.html).
