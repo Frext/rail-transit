@@ -1,4 +1,4 @@
-package com.furkanusul.railmap.domain.engine
+package com.furkanusul.railmap.engine
 
 import com.furkanusul.railmap.data.IstanbulRailData
 import kotlinx.serialization.Serializable

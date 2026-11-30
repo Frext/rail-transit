@@ -1,6 +1,6 @@
 package com.furkanusul.railmap.service
 
-import com.furkanusul.railmap.domain.model.Station
+import com.furkanusul.railmap.model.Station
 import kotlinx.browser.window
 
 actual object MapboxBridge {

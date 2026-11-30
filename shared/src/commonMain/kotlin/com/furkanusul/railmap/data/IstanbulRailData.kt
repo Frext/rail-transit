@@ -1,8 +1,8 @@
 package com.furkanusul.railmap.data
 
-import com.furkanusul.railmap.domain.model.RailLine
-import com.furkanusul.railmap.domain.model.Station
-import com.furkanusul.railmap.domain.model.TransportType
+import com.furkanusul.railmap.model.RailLine
+import com.furkanusul.railmap.model.Station
+import com.furkanusul.railmap.model.TransportType
 
 object IstanbulRailData {
     private val stationById: Map<String, Station> = listOf(

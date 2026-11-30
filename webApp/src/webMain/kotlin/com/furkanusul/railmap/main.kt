@@ -2,10 +2,10 @@ package com.furkanusul.railmap
 
 import com.furkanusul.railmap.data.IstanbulRailData
 import com.furkanusul.railmap.data.IstanbulLineData
-import com.furkanusul.railmap.domain.engine.IstanbulTime
-import com.furkanusul.railmap.domain.engine.LeastTransferRouteFinder
-import com.furkanusul.railmap.domain.engine.ScheduleEngine
-import com.furkanusul.railmap.domain.model.ServiceState
+import com.furkanusul.railmap.engine.IstanbulTime
+import com.furkanusul.railmap.engine.LeastTransferRouteFinder
+import com.furkanusul.railmap.engine.ScheduleEngine
+import com.furkanusul.railmap.model.ServiceState
 import com.furkanusul.railmap.service.MapboxBridge
 import kotlinx.datetime.DayOfWeek
 import kotlinx.serialization.json.Json

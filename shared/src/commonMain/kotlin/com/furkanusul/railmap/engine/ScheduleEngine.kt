@@ -1,9 +1,9 @@
-package com.furkanusul.railmap.domain.engine
+package com.furkanusul.railmap.engine
 
-import com.furkanusul.railmap.domain.model.LineStatus
-import com.furkanusul.railmap.domain.model.RailLine
-import com.furkanusul.railmap.domain.model.ServiceState
-import com.furkanusul.railmap.domain.model.TransportType
+import com.furkanusul.railmap.model.LineStatus
+import com.furkanusul.railmap.model.RailLine
+import com.furkanusul.railmap.model.ServiceState
+import com.furkanusul.railmap.model.TransportType
 import kotlinx.datetime.DayOfWeek
 
 data class IstanbulTime(

@@ -1,4 +1,4 @@
-package com.furkanusul.railmap.domain.model
+package com.furkanusul.railmap.model
 
 import kotlinx.serialization.Serializable
 
