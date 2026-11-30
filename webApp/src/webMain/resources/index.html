@@ -159,6 +159,7 @@
 
             if (route === null) {
                 output.textContent = 'No route found using the active lines.';
+                window.highlightRouteStations([]);
                 return;
             }
 
@@ -168,10 +169,34 @@
                 return `${name} (${step.lineCode})`;
             });
 
+            window.highlightRouteStations(route.stationIds);
+
             output.textContent =
                 `Stations: ${stationNames.join(' → ')}\n` +
                 `Lines: ${route.lineCodes.join(' → ')}\n` +
                 `Transfers: ${route.transferCount}`;
+        };
+
+        let highlightedRouteStationIds = [];
+
+        window.highlightRouteStations = function(stationIds) {
+            if (!mapInstance?.getSource('istanbul-rail-source')) return;
+
+            for (const id of highlightedRouteStationIds) {
+                mapInstance.setFeatureState(
+                    { source: 'istanbul-rail-source', id },
+                    { onRoute: false }
+                );
+            }
+
+            highlightedRouteStationIds = stationIds;
+
+            for (const id of highlightedRouteStationIds) {
+                mapInstance.setFeatureState(
+                    { source: 'istanbul-rail-source', id },
+                    { onRoute: true }
+                );
+            }
         };
     </script>
 
@@ -368,7 +393,10 @@
                 // 1. Inject the parsed vector source dataset
                 mapInstance.addSource('istanbul-rail-source', {
                     type: 'geojson',
-                    data: geoJsonData
+                    data: geoJsonData,
+                    // with the line below, we can refer each geojson feature with is stationId
+                    // and switch it to onRoute true or false.
+                    promoteId: 'stationId'
                 });
 
                 // 2. Add the circle layer with data-driven transit styles
@@ -380,29 +408,34 @@
                 paint: {
                     'circle-color': [
                         'case',
-                        ['get', 'isTransferHub'], '#ffffff',
+                        ['boolean', ['feature-state', 'onRoute'], false],
+                        '#00F5FF',
                         [
-                            'match', ['get', 'primaryLine'],
-                            ['M1A', 'M1B'], '#EE2229',
-                            'M2', '#059A4D',
-                            'M3', '#0CA6DF',
-                            'M4', '#E81E77',
-                            'M5', '#683166',
-                            'M6', '#C9AA79',
-                            'M7', '#F490B3',
-                            'M8', '#487ABF',
-                            'M9', '#FCD10D',
-                            'M11', '#A1609B',
-                            'T1', '#004B86',
-                            'T2', '#90ABA0',
-                            'T3', '#99562F',
-                            'T4', '#FF7E42',
-                            'T5', '#7B72B2',
-                            'T6', '#E77C7C',
-                            ['F1', 'F2', 'F3', 'F4', 'TF1', 'TF2'], '#7A745A',
-                            ['B1', 'B2'], '#00A8B5',
-                            'METROBUS', '#D7DF97',
-                            '#000000'
+                            'case',
+                            ['get', 'isTransferHub'], '#ffffff',
+                            [
+                                'match', ['get', 'primaryLine'],
+                                ['M1A', 'M1B'], '#EE2229',
+                                'M2', '#059A4D',
+                                'M3', '#0CA6DF',
+                                'M4', '#E81E77',
+                                'M5', '#683166',
+                                'M6', '#C9AA79',
+                                'M7', '#F490B3',
+                                'M8', '#487ABF',
+                                'M9', '#FCD10D',
+                                'M11', '#A1609B',
+                                'T1', '#004B86',
+                                'T2', '#90ABA0',
+                                'T3', '#99562F',
+                                'T4', '#FF7E42',
+                                'T5', '#7B72B2',
+                                'T6', '#E77C7C',
+                                ['F1', 'F2', 'F3', 'F4', 'TF1', 'TF2'], '#7A745A',
+                                ['B1', 'B2'], '#00A8B5',
+                                'METROBUS', '#D7DF97',
+                                '#000000'
+                            ]
                         ]
                     ],
                     'circle-radius': [
@@ -412,8 +445,18 @@
                         11, 5,
                         14, 10
                     ],
-                    'circle-stroke-width': 1,
-                    'circle-stroke-color': ['get', 'circle-color'],
+                    'circle-stroke-color': [
+                        'case',
+                        ['boolean', ['feature-state', 'onRoute'], false],
+                        '#00F5FF',
+                        ['get', 'circle-color']
+                    ],
+                    'circle-stroke-width': [
+                        'case',
+                        ['boolean', ['feature-state', 'onRoute'], false],
+                        3,
+                        1
+                    ],
                     'circle-opacity': ['coalesce',
                         ['get', 'opacity'], 1]
                 }
