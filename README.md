@@ -1,4 +1,4 @@
-# [Istanbulray](https://frext.github.io/rail-transit/)
+# Istanbulray
 
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-7F52FF?style=flat&logo=kotlin)](https://kotlinlang.org/)
 [![KMP](https://img.shields.io/badge/Framework-KMP-7F52FF?style=flat)](https://kotlinlang.org/multiplatform/)
